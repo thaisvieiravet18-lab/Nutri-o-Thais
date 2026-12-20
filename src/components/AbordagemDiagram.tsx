@@ -27,7 +27,33 @@ interface ModeData {
 }
 
 export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
-  const [activeMode, setActiveMode] = useState<ModeType>("natural");
+  // Começa 100% cheio de ração conforme solicitado pela usuária
+  const [activeMode, setActiveMode] = useState<ModeType>("racao");
+  const [sliderPercentage, setSliderPercentage] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const dishRef = React.useRef<HTMLDivElement>(null);
+
+  const handlePointerPosition = (clientX: number) => {
+    if (!dishRef.current) return;
+    const rect = dishRef.current.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const pct = Math.max(0, Math.min(100, Math.round((x / rect.width) * 100)));
+    setSliderPercentage(pct);
+    if (pct < 33) {
+      setActiveMode("racao");
+    } else if (pct < 67) {
+      setActiveMode("mista");
+    } else {
+      setActiveMode("natural");
+    }
+  };
+
+  const handleTabClick = (modeKey: ModeType) => {
+    setActiveMode(modeKey);
+    if (modeKey === 'racao') setSliderPercentage(0);
+    else if (modeKey === 'mista') setSliderPercentage(50);
+    else if (modeKey === 'natural') setSliderPercentage(100);
+  };
 
   const data: Record<ModeType, ModeData> = {
     natural: {
@@ -131,19 +157,6 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
     }
   };
 
-  useEffect(() => {
-    const modes: ModeType[] = ["natural", "mista", "racao"];
-    const interval = setInterval(() => {
-      setActiveMode((prev) => {
-        const currentIndex = modes.indexOf(prev);
-        const nextIndex = (currentIndex + 1) % modes.length;
-        return modes[nextIndex];
-      });
-    }, 7500); // 7.5 segundos para uma leitura confortável e tranquila
-
-    return () => clearInterval(interval);
-  }, []);
-
   const current = data[activeMode];
 
   return (
@@ -170,8 +183,8 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
             return (
               <button
                 key={modeKey}
-                onClick={() => setActiveMode(modeKey)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs md:text-sm font-bold tracking-tight transition-all duration-300 whitespace-nowrap outline-none ${
+                onClick={() => handleTabClick(modeKey)}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs md:text-sm font-bold tracking-tight transition-all duration-300 whitespace-nowrap outline-none cursor-pointer ${
                   isActive
                     ? "bg-white text-[#a338b9] shadow-md"
                     : "text-stone-600 hover:text-[#a338b9] hover:bg-white/50"
@@ -219,49 +232,137 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
           </AnimatePresence>
         </div>
 
-        {/* COLUNA CENTRAL - PRATO DINÂMICO INTERATIVO */}
+        {/* COLUNA CENTRAL - PRATO DINÂMICO INTERATIVO (Começa cheio de ração e vai entrando comida natural ao mexer) */}
         <div className="lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2">
-          <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-[350px] md:h-[350px] flex items-center justify-center">
+          <div className="relative w-72 sm:w-80 md:w-[350px] flex flex-col items-center justify-center">
             
             {/* Ambient decorative glowing shadow ring based on active option color */}
-            <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${current.accentColor} opacity-[0.06] blur-[24px] scale-110 transition-all duration-700`} />
+            <div className={`absolute top-0 w-72 h-72 sm:w-80 sm:h-80 md:w-[340px] md:h-[340px] rounded-full bg-gradient-to-br ${current.accentColor} opacity-[0.08] blur-[24px] scale-105 transition-all duration-700 pointer-events-none`} />
             
-            {/* Circular frame wrapper styled like a plate */}
-            <div className="relative w-[280px] h-[280px] sm:w-[300px] sm:h-[300px] md:w-[340px] md:h-[340px] rounded-full bg-white p-3 shadow-[0_25px_60px_rgba(0,0,0,0.08)] border border-stone-100 flex items-center justify-center overflow-hidden group">
-              
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeMode}
-                  initial={{ opacity: 0, scale: 0.9, rotate: -15 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  exit={{ opacity: 0, scale: 0.9, rotate: 15 }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="w-full h-full rounded-full overflow-hidden flex items-center justify-center bg-stone-100"
+            {/* Circular frame wrapper styled like a plate (Elemento interativo com mouse e touch) */}
+            <div 
+              ref={dishRef}
+              onPointerDown={(e) => {
+                setIsDragging(true);
+                handlePointerPosition(e.clientX);
+                try {
+                  (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+                } catch {}
+              }}
+              onPointerMove={(e) => {
+                if (isDragging || e.pointerType === 'mouse') {
+                  handlePointerPosition(e.clientX);
+                }
+              }}
+              onPointerUp={() => setIsDragging(false)}
+              onPointerCancel={() => setIsDragging(false)}
+              onTouchStart={(e) => {
+                if (e.touches && e.touches[0]) {
+                  handlePointerPosition(e.touches[0].clientX);
+                }
+              }}
+              onTouchMove={(e) => {
+                if (e.touches && e.touches[0]) {
+                  handlePointerPosition(e.touches[0].clientX);
+                }
+              }}
+              style={{ touchAction: 'none' }}
+              className="relative w-[280px] h-[280px] sm:w-[300px] sm:h-[300px] md:w-[340px] md:h-[340px] rounded-full bg-white p-3 shadow-[0_25px_60px_rgba(0,0,0,0.08)] border border-stone-200/80 flex items-center justify-center overflow-hidden group cursor-ew-resize select-none touch-none"
+            >
+              <div className="w-full h-full rounded-full overflow-hidden flex items-center justify-center bg-stone-100 relative select-none">
+                {/* CAMADA BASE: Tigela cheia de ração (0% a 100% visível por padrão) */}
+                <img
+                  src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=800&q=80"
+                  alt="Tigela cheia de ração pet"
+                  className="w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-500 group-hover:scale-102"
+                  referrerPolicy="no-referrer"
+                />
+
+                {/* CAMADA REVELADA: Comida natural que entra conforme mexe o mouse ou arrasta com o dedo */}
+                <div 
+                  style={{ clipPath: `inset(0 ${100 - sliderPercentage}% 0 0)` }}
+                  className="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden transition-none"
                 >
-                  {current.img === '[IMAGEM A SUBSTITUIR]' ? (
-                    <div className="text-center p-4">
-                      <Leaf className="text-emerald-500 mx-auto mb-2" size={32} />
-                      <span className="text-xs font-bold text-stone-500 uppercase tracking-wider block">[IMAGEM A SUBSTITUIR]</span>
-                    </div>
-                  ) : (
-                    <img
-                      src={current.img}
-                      alt={current.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                      referrerPolicy="no-referrer"
-                    />
-                  )}
-                </motion.div>
-              </AnimatePresence>
+                  <img
+                    src="https://f.i.uol.com.br/fotografia/2021/03/18/16161104516053e373991f0_1616110451_3x2_md.jpg"
+                    alt="Alimentação natural fresca com carnes e vegetais"
+                    className="w-full h-full object-cover object-center pointer-events-none select-none"
+                    referrerPolicy="no-referrer"
+                  />
+                  <span className="absolute top-3 left-4 bg-emerald-600/90 text-white font-bold text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs">
+                    Comida Natural
+                  </span>
+                </div>
 
-              {/* Selection indicators laid overlay style on the diagram */}
-              <div className="absolute inset-0 pointer-events-none rounded-full border-[10px] border-white/95" />
+                {/* Etiqueta fixa da Ração no lado direito */}
+                <span className="absolute top-3 right-4 bg-stone-900/80 text-white font-bold text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs pointer-events-none">
+                  Ração
+                </span>
+
+                {/* Divisor vertical e pegador interativo com efeito visual */}
+                <div 
+                  style={{ left: `${sliderPercentage}%` }}
+                  className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_12px_rgba(255,255,255,0.9),0_0_15px_rgba(163,56,185,0.7)] z-20 pointer-events-none -translate-x-1/2"
+                >
+                  <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-[#a338b9] shadow-lg border-2 border-[#a338b9]/50 flex items-center justify-center pointer-events-none">
+                    <Sparkles size={14} className="fill-[#a338b9] text-[#a338b9]" />
+                  </div>
+                </div>
+
+                {/* Moldura circular suave com borda de prato */}
+                <div className="absolute inset-0 pointer-events-none rounded-full border-[10px] border-white/95" />
+              </div>
             </div>
 
-            {/* Quick action helper overlay */}
-            <div className="absolute -bottom-6 bg-white/90 backdrop-blur px-4 py-1.5 rounded-full shadow-md border border-stone-200/50 text-[10px] font-bold text-stone-500 uppercase tracking-widest pointer-events-none">
-              Passe o mouse para mudar
+            {/* Painel de status interativo dinâmico */}
+            <div className="mt-4 bg-white/95 backdrop-blur px-4 py-2 rounded-2xl shadow-xs border border-stone-200/80 text-center flex flex-col items-center gap-1 select-none max-w-full">
+              <span className="text-[11px] font-black text-[#111827] flex items-center gap-1.5 font-display">
+                {sliderPercentage === 0 ? (
+                  <>
+                    <Bone size={13} className="text-amber-600" />
+                    <span>Potinho 100% com Ração</span>
+                  </>
+                ) : sliderPercentage === 100 ? (
+                  <>
+                    <Leaf size={13} className="text-emerald-600" />
+                    <span>100% Comida Natural Balanceada</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles size={13} className="text-[#a338b9]" />
+                    <span>Transição: {sliderPercentage}% Comida Natural • {100 - sliderPercentage}% Ração</span>
+                  </>
+                )}
+              </span>
+              <span className="text-[10px] font-bold text-stone-500">
+                👆 Deslize o dedo ou mexa o mouse para fazer a transição!
+              </span>
             </div>
+
+            {/* Controle deslizante horizontal de apoio (mobile & desktop) */}
+            <div className="mt-2.5 w-full max-w-[280px] sm:max-w-[320px] px-2 flex flex-col items-center gap-1 select-none">
+              <div className="flex items-center justify-between w-full text-[10px] font-bold text-stone-600">
+                <span className={sliderPercentage <= 25 ? "text-[#a338b9] font-black" : ""}>Ração (0%)</span>
+                <span className={sliderPercentage > 25 && sliderPercentage < 75 ? "text-amber-600 font-black" : ""}>Mista (50%)</span>
+                <span className={sliderPercentage >= 75 ? "text-emerald-600 font-black" : ""}>Natural (100%)</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={sliderPercentage}
+                onChange={(e) => {
+                  const val = Number(e.target.value);
+                  setSliderPercentage(val);
+                  if (val < 33) setActiveMode("racao");
+                  else if (val < 67) setActiveMode("mista");
+                  else setActiveMode("natural");
+                }}
+                className="w-full accent-[#a338b9] cursor-pointer h-2 bg-stone-200 rounded-lg"
+                aria-label="Controle de transição entre ração e comida natural"
+              />
+            </div>
+
           </div>
         </div>
 

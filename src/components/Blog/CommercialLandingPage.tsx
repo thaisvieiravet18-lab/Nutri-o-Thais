@@ -12,9 +12,16 @@ import {
   ChevronDown, 
   ChevronUp, 
   UserCheck, 
-  Tag 
+  Tag,
+  MessageCircle,
+  Sparkles
 } from 'lucide-react';
 import { SERVICE_LANDINGS } from '../../data/blogArticles';
+import {
+  TigelaPetIcon,
+  CoxinhaIcon,
+  CenouraIcon
+} from '../PlayfulIllustrations';
 
 interface CommercialLandingPageProps {
   slugKey: string;
@@ -45,56 +52,71 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
   const disclaimer = landing.emergencyDisclaimer || 'Aviso: Esta consulta nutricional veterinária é destinada ao acompanhamento nutricional de rotina e suporte alimentar. Não substitui atendimento médico veterinário emergencial presencial.';
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] pt-24 pb-20 text-[#374151]">
-      <div className="max-w-4xl mx-auto px-6 md:px-10">
+    <div className="min-h-screen bg-[#FFFBF2] pt-24 pb-20 text-[#2E1048] font-sans relative selection:bg-[#FFD447] selection:text-[#2E1048]">
+      
+      {/* Subtle Warm Gradient Ambient Layers */}
+      <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div className="absolute top-[2%] left-[-8%] w-[50vw] h-[50vw] rounded-full bg-[#FFEADA]/50 blur-[130px] opacity-70" />
+        <div className="absolute top-[30%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#F2DEF8]/40 blur-[140px] opacity-60" />
+        <div className="absolute bottom-[10%] left-[-5%] w-[45vw] h-[45vw] rounded-full bg-[#FFF0E6]/50 blur-[130px] opacity-70" />
+      </div>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
+        
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-semibold text-stone-500 mb-8 text-left">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#2E1048]/70 mb-8 text-left">
           <button
             onClick={onNavigateBlog}
-            className="flex items-center gap-1.5 text-[#a338b9] hover:underline font-bold cursor-pointer border-none bg-transparent"
+            className="btn-ludico-branco text-xs font-bold py-1.5 px-3.5 rounded-full flex items-center gap-1.5 border-2 border-[#2E1048] shadow-[0_2px_0_#2E1048] cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Voltar ao Blog</span>
           </button>
           <span>/</span>
-          <span className="text-stone-800 font-bold">{landing.title.split('|')[0]}</span>
+          <span className="text-[#2E1048] font-bold truncate">{landing.title.split('|')[0]}</span>
         </div>
 
         {/* Hero Card */}
-        <div className="bg-gradient-to-br from-[#111827] via-[#1f293d] to-[#111827] text-white rounded-3xl p-8 md:p-12 shadow-xl text-left border border-stone-800 relative overflow-hidden mb-10">
-          <div className="absolute right-0 top-0 w-80 h-80 bg-[#a338b9]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-[#A338B9] text-white rounded-[32px] p-8 md:p-12 shadow-[0_8px_0_#2E1048] text-left border-2 border-[#2E1048] relative overflow-hidden mb-10">
+          
+          <div className="relative z-10 space-y-4 max-w-2xl">
+            <div className="inline-flex items-center gap-2 bg-[#FFD447] text-[#2E1048] border-2 border-[#2E1048] shadow-[0_2px_0_#2E1048] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+              <Sparkles size={14} />
+              <span>Nutrição Veterinária Online • Dra. Thais Vieira</span>
+            </div>
 
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400 mb-4">
-            <Heart size={16} fill="currentColor" />
-            <span>Nutrição Veterinária Especializada</span>
+            <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white leading-tight">
+              {landing.headline}
+            </h1>
+
+            <p className="text-white/95 text-base md:text-lg font-medium leading-relaxed">
+              {landing.description}
+            </p>
+
+            <div className="pt-2">
+              <button
+                onClick={() => onOpenConsulta(landing.formatKey)}
+                className="btn-ludico-amarelo px-8 py-4 sm:py-5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2.5 shadow-[0_4px_0_#2E1048]"
+              >
+                <MessageCircle size={18} />
+                <span>Agendar no WhatsApp ({priceVal})</span>
+              </button>
+            </div>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-black font-display text-white mb-6 leading-tight">
-            {landing.headline}
-          </h1>
-
-          <p className="text-stone-300 text-base md:text-lg font-medium leading-relaxed max-w-2xl mb-8">
-            {landing.description}
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            <button
-              onClick={() => onOpenConsulta(landing.formatKey)}
-              className="bg-[#25D366] hover:bg-[#20ba5a] text-white py-4 px-8 rounded-2xl font-bold text-sm uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2.5 cursor-pointer border-none"
-            >
-              <Phone size={18} />
-              <span>Agendar Consulta no WhatsApp ({priceVal})</span>
-            </button>
+          {/* Decorative watermark bowl */}
+          <div className="absolute -bottom-10 -right-10 opacity-15 pointer-events-none">
+            <TigelaPetIcon size={220} showShadow={false} />
           </div>
         </div>
 
         {/* Detailed Explanation Text */}
         {landing.detailedText && (
-          <div className="bg-white border border-stone-200 rounded-3xl p-8 md:p-10 shadow-sm text-left mb-10">
-            <h2 className="text-xl md:text-2xl font-extrabold font-display text-stone-900 mb-4">
+          <div className="bg-white border-2 border-[#2E1048] rounded-[32px] p-8 md:p-10 shadow-[0_6px_0_#2E1048] text-left mb-10 space-y-3">
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-[#2E1048]">
               Entenda o Cuidado Nutricional Individualizado
             </h2>
-            <p className="text-stone-700 text-base leading-relaxed">
+            <p className="text-[#2E1048]/85 text-base leading-relaxed font-normal">
               {landing.detailedText}
             </p>
           </div>
@@ -102,16 +124,16 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
 
         {/* Who Is It For Section */}
         {landing.whoIsItFor && landing.whoIsItFor.length > 0 && (
-          <div className="bg-white border border-stone-200 rounded-3xl p-8 md:p-10 shadow-sm text-left mb-10">
-            <h2 className="text-xl md:text-2xl font-extrabold font-display text-stone-900 mb-6 flex items-center gap-2.5">
-              <UserCheck size={24} className="text-[#a338b9]" />
-              <span>Para quem é esta consulta:</span>
+          <div className="bg-white border-2 border-[#2E1048] rounded-[32px] p-8 md:p-10 shadow-[0_6px_0_#2E1048] text-left mb-10 space-y-5">
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-[#2E1048] flex items-center gap-2.5">
+              <UserCheck size={24} className="text-[#A338B9]" />
+              <span>Para quem é esta orientação:</span>
             </h2>
             <div className="space-y-3">
               {landing.whoIsItFor.map((item, idx) => (
-                <div key={idx} className="flex items-start gap-3 p-3.5 bg-[#FAF8F5] rounded-xl border border-stone-100">
-                  <CheckCircle2 size={18} className="text-[#a338b9] shrink-0 mt-0.5" />
-                  <span className="text-stone-800 font-semibold text-sm leading-snug">{item}</span>
+                <div key={idx} className="flex items-start gap-3 p-4 bg-[#F4EAFB] rounded-2xl border border-[#E4CCF2]">
+                  <CheckCircle2 size={18} className="text-[#A338B9] shrink-0 mt-0.5" />
+                  <span className="text-[#2E1048] font-bold text-sm leading-snug">{item}</span>
                 </div>
               ))}
             </div>
@@ -119,65 +141,69 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
         )}
 
         {/* What Is Included Section */}
-        <div className="bg-white border border-stone-200 rounded-3xl p-8 md:p-10 shadow-sm text-left mb-10">
-          <h2 className="text-xl md:text-2xl font-extrabold font-display text-stone-900 mb-6 flex items-center gap-2">
-            <ShieldCheck size={24} className="text-[#a338b9]" />
-            <span>O que está incluso na consulta:</span>
+        <div className="bg-white border-2 border-[#2E1048] rounded-[32px] p-8 md:p-10 shadow-[0_6px_0_#2E1048] text-left mb-10 space-y-5">
+          <h2 className="font-display font-bold text-xl sm:text-2xl text-[#2E1048] flex items-center gap-2">
+            <ShieldCheck size={24} className="text-[#A338B9]" />
+            <span>O que está incluso no acompanhamento:</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {(landing.whatsIncluded || landing.benefits).map((item, idx) => (
-              <div key={idx} className="flex items-start gap-3 p-4 bg-[#FAF8F5] rounded-2xl border border-stone-100">
-                <CheckCircle2 size={20} className="text-emerald-600 shrink-0 mt-0.5" />
-                <span className="text-stone-800 font-semibold text-sm leading-snug">{item}</span>
+              <div key={idx} className="flex items-start gap-3 p-4 bg-[#FAF2FF] rounded-2xl border border-[#E4CCF2]">
+                <CheckCircle2 size={20} className="text-[#25D366] shrink-0 mt-0.5" />
+                <span className="text-[#2E1048] font-semibold text-sm leading-snug">{item}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Pricing Card Section */}
-        <div className="bg-gradient-to-r from-purple-50 via-pink-50 to-purple-50 border border-purple-200 rounded-3xl p-8 md:p-10 shadow-sm text-center mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-purple-100 text-[#a338b9] font-bold text-xs uppercase tracking-wider mb-3">
+        <div className="bg-[#FAF2FF] border-2 border-[#2E1048] rounded-[32px] p-8 md:p-10 shadow-[0_8px_0_#2E1048] text-center mb-10 space-y-4">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#A338B9] border-2 border-[#2E1048] font-bold text-xs uppercase tracking-wider">
             <Tag size={14} />
-            <span>Consulta Particular</span>
+            <span>Consulta 100% Online • Vídeo & WhatsApp</span>
           </div>
-          <h3 className="text-2xl md:text-3xl font-extrabold text-stone-900 mb-2">
-            Investimento na Saúde do Seu Pet
+          <h3 className="font-display font-bold text-2xl md:text-3xl text-[#2E1048]">
+            Investimento na Saúde e Alegria do Seu Pet
           </h3>
-          <div className="text-4xl md:text-5xl font-black text-[#a338b9] my-4">
+          <div className="font-display font-bold text-4xl md:text-5xl text-[#A338B9] py-2">
             {priceVal}
           </div>
-          <p className="text-stone-600 text-sm max-w-md mx-auto mb-6">
-            Atendimento médico veterinário nutricional individualizado e personalizado, com análise de exames, plano alimentar sob medida e acompanhamento via WhatsApp.
+          <p className="text-[#2E1048]/80 text-sm max-w-md mx-auto leading-relaxed font-medium">
+            Atendimento individualizado com a Dra. Thais Vieira (CRMV-SP 55784), análise detalhada da rotina, plano alimentar em gramas e 30 dias de acompanhamento por WhatsApp.
           </p>
-          <button
-            onClick={() => onOpenConsulta(landing.formatKey)}
-            className="bg-[#25D366] hover:bg-[#20ba5a] text-white py-4 px-8 rounded-2xl font-bold text-sm uppercase tracking-wider transition-all shadow-md inline-flex items-center justify-center gap-2 cursor-pointer border-none"
-          >
-            <Phone size={18} />
-            <span>Agendar Consulta por {priceVal} no WhatsApp</span>
-          </button>
+          <div className="pt-2">
+            <button
+              onClick={() => onOpenConsulta(landing.formatKey)}
+              className="btn-ludico-amarelo px-8 py-4 sm:py-5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2.5 shadow-[0_5px_0_#2E1048]"
+            >
+              <MessageCircle size={18} />
+              <span>Agendar no WhatsApp ({priceVal})</span>
+            </button>
+          </div>
         </div>
 
         {/* FAQ Section */}
         {landing.faqs && landing.faqs.length > 0 && (
-          <div className="bg-white border border-stone-200 rounded-3xl p-8 md:p-10 shadow-sm text-left mb-10">
-            <h2 className="text-xl md:text-2xl font-extrabold font-display text-stone-900 mb-6 flex items-center gap-2.5">
-              <HelpCircle size={24} className="text-[#a338b9]" />
+          <div className="bg-white border-2 border-[#2E1048] rounded-[32px] p-8 md:p-10 shadow-[0_6px_0_#2E1048] text-left mb-10 space-y-5">
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-[#2E1048] flex items-center gap-2.5">
+              <HelpCircle size={24} className="text-[#A338B9]" />
               <span>Perguntas Frequentes</span>
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3">
               {landing.faqs.map((faq, idx) => (
-                <div key={idx} className="border border-stone-200 rounded-2xl overflow-hidden">
+                <div key={idx} className="border-2 border-[#E4CCF2] rounded-2xl overflow-hidden">
                   <button
                     onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                    className="w-full text-left p-5 bg-stone-50 hover:bg-stone-100 font-bold text-stone-900 flex justify-between items-center gap-4 transition-colors cursor-pointer border-none"
+                    className="w-full text-left p-4 sm:p-5 bg-[#FAF2FF] hover:bg-[#F4EAFB] font-display font-bold text-sm sm:text-base text-[#2E1048] flex justify-between items-center gap-4 transition-colors cursor-pointer border-none"
                   >
                     <span>{faq.question}</span>
-                    {openFaq === idx ? <ChevronUp size={20} className="text-[#a338b9]" /> : <ChevronDown size={20} className="text-stone-500" />}
+                    <span className="w-8 h-8 rounded-full bg-white text-[#A338B9] flex items-center justify-center shrink-0 border border-[#E4CCF2]">
+                      {openFaq === idx ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                    </span>
                   </button>
                   {openFaq === idx && (
-                    <div className="p-5 bg-white text-stone-700 text-sm leading-relaxed border-t border-stone-100">
+                    <div className="p-5 bg-white text-[#2E1048]/85 text-xs sm:text-sm leading-relaxed border-t border-[#E4CCF2]">
                       {faq.answer}
                     </div>
                   )}
@@ -189,12 +215,12 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
 
         {/* Related Pages Links */}
         {landing.relatedLinks && landing.relatedLinks.length > 0 && (
-          <div className="bg-white border border-stone-200 rounded-3xl p-8 shadow-sm text-left mb-10">
-            <h3 className="text-lg font-bold text-stone-900 mb-4 flex items-center gap-2">
-              <LinkIcon size={18} className="text-[#a338b9]" />
-              <span>Páginas Relacionadas:</span>
+          <div className="bg-white border-2 border-[#2E1048] rounded-[32px] p-8 shadow-[0_6px_0_#2E1048] text-left mb-10 space-y-4">
+            <h3 className="font-display font-bold text-lg text-[#2E1048] flex items-center gap-2">
+              <LinkIcon size={18} className="text-[#A338B9]" />
+              <span>Páginas e Conteúdos Relacionados:</span>
             </h3>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               {landing.relatedLinks.map((link, idx) => (
                 <a
                   key={idx}
@@ -204,10 +230,10 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
                     window.history.pushState({}, '', link.url);
                     window.dispatchEvent(new Event('popstate'));
                   }}
-                  className="px-4 py-2 bg-stone-100 hover:bg-purple-100 text-[#a338b9] font-bold text-sm rounded-xl transition-colors no-underline inline-flex items-center gap-1.5"
+                  className="btn-ludico-branco text-xs font-bold py-2 px-3.5 rounded-full border-2 border-[#2E1048] shadow-[0_2px_0_#2E1048] text-[#2E1048] inline-flex items-center gap-1.5 no-underline"
                 >
                   <span>{link.text}</span>
-                  <ArrowRight size={14} />
+                  <ArrowRight size={13} />
                 </a>
               ))}
             </div>
@@ -215,29 +241,13 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
         )}
 
         {/* Emergency Disclaimer */}
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-left mb-10 flex items-start gap-3">
-          <AlertCircle size={20} className="text-amber-700 shrink-0 mt-0.5" />
-          <p className="text-amber-900 text-xs font-semibold leading-relaxed m-0">
+        <div className="bg-[#FFF9E6] border-2 border-[#2E1048] rounded-2xl p-5 text-left mb-10 flex items-start gap-3 shadow-[0_3px_0_#2E1048]">
+          <AlertCircle size={20} className="text-[#A338B9] shrink-0 mt-0.5" />
+          <p className="text-[#2E1048] text-xs font-medium leading-relaxed m-0">
             {disclaimer}
           </p>
         </div>
 
-        {/* Final CTA Card */}
-        <div className="bg-[#fcf5fe] border border-[#ebdcf2] rounded-3xl p-8 text-center text-stone-900">
-          <h3 className="text-xl md:text-2xl font-bold font-display text-stone-900 mb-3">
-            Quer saber qual alimentação e quantidade são adequadas para o seu cão ou gato?
-          </h3>
-          <p className="text-stone-600 text-sm font-medium mb-6 max-w-xl mx-auto">
-            Conheça a consulta nutricional veterinária online da Dra. Thais Vieira por R$ 200,00 com atendimento personalizado para todo o Brasil.
-          </p>
-          <button
-            onClick={() => onOpenConsulta(landing.formatKey)}
-            className="bg-[#25D366] hover:bg-[#20ba5a] text-white py-4 px-8 rounded-2xl font-bold text-sm uppercase tracking-wider transition-all shadow-md inline-flex items-center gap-2 cursor-pointer border-none"
-          >
-            <Phone size={18} />
-            <span>Falar no WhatsApp para Agendar Consulta</span>
-          </button>
-        </div>
       </div>
     </div>
   );

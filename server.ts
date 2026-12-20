@@ -7,7 +7,8 @@ import cors from "cors";
 import { renderPageHtml } from "./src/server/seoRenderer";
 import { BLOG_ARTICLES, SERVICE_LANDINGS } from "./src/data/blogArticles";
 
-const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+const isProd = process.env.NODE_ENV === "production";
+const PORT = isProd ? (process.env.PORT ? parseInt(process.env.PORT, 10) : 8080) : 3000;
 const DOMAIN = 'https://nutricaoveterinariathais.com.br';
 
 async function startServer() {

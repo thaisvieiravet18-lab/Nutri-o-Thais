@@ -1,6 +1,3 @@
-import React from 'react';
-import { renderToString } from 'react-dom/server';
-import App from '../App';
 import { BLOG_ARTICLES, SERVICE_LANDINGS } from '../data/blogArticles';
 
 const DOMAIN = 'https://nutricaoveterinariathais.com.br';
@@ -22,10 +19,10 @@ export function getSeoDataForPath(pathname: string): SeoData {
 
   // 1. Home Page
   if (cleanPath === '/') {
-    const title = 'Alimentação Natural para Cães e Gatos | Dra. Thais Vieira';
-    const description = 'Alimentação natural para cães e gatos com orientação veterinária online da Dra. Thais Vieira (CRMV-SP 55784). Planejamento em gramas, transição gradual e 30 dias de acompanhamento em todo o Brasil.';
+    const title = 'Nutricionista Veterinária Online | Emagrecimento e Dietas para Cães e Gatos';
+    const description = 'Planos alimentares em gramas para cães e gatos: emagrecimento, doença renal, pancreatite e gastrite. Atendimento online para todo o Brasil com a Dra. Thais Vieira.';
     const canonicalUrl = `${DOMAIN}/`;
-    const h1 = 'Alimentação natural para cães e gatos, com orientação veterinária online.';
+    const h1 = 'Nutricionista veterinária online para cães e gatos: planos alimentares em gramas.';
 
     return {
       title,
@@ -498,35 +495,6 @@ function escapeHtml(str: string): string {
 export function renderPageHtml(pathname: string, templateHtml: string): string {
   const seo = getSeoDataForPath(pathname);
 
-  // 1. Render App to static markup for this URL
-  let appHtml = '';
-  try {
-    appHtml = renderToString(<App initialPath={pathname} />);
-  } catch (err) {
-    console.error('SSR Render Error:', err);
-    appHtml = '';
-  }
-
-  // 2. Prepare head metadata elements
-  const headElements = [
-    `<title>${escapeHtml(seo.title)}</title>`,
-    `<meta name="description" content="${escapeHtml(seo.description)}" />`,
-    `<link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`,
-    `<meta property="og:title" content="${escapeHtml(seo.title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(seo.description)}" />`,
-    `<meta property="og:url" content="${escapeHtml(seo.canonicalUrl)}" />`,
-    `<meta property="og:type" content="${seo.ogType}" />`,
-    `<meta property="og:image" content="${escapeHtml(seo.ogImage)}" />`,
-    `<meta property="og:site_name" content="Dra. Thais Vieira | Nutrição Veterinária" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
-    `<meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
-    `<meta name="twitter:image" content="${escapeHtml(seo.ogImage)}" />`,
-    ...seo.jsonLd.map(
-      (data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`
-    )
-  ].join('\n    ');
-
   // Replace default title and description in templateHtml if they exist, or inject into <head>
   let html = templateHtml;
 
@@ -560,11 +528,6 @@ export function renderPageHtml(pathname: string, templateHtml: string): string {
   ].filter(Boolean).join('\n    ');
 
   html = html.replace('</head>', `    ${tagsToInject}\n  </head>`);
-
-  // Replace <div id="root"></div> with rendered React App HTML
-  if (appHtml) {
-    html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
-  }
 
   return html;
 }
