@@ -237,6 +237,58 @@ const LOCAL_CSS = `
 .nl-mais summary::-webkit-details-marker { display: none; }
 .nl-mais[open] .nl-mais-abrir { display: none; }
 .nl-mais:not([open]) .nl-mais-fechar { display: none; }
+/* ---------- Movimento ---------- */
+.nl-progresso { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #EDB64F; transform-origin: 0 50%; transform: scaleX(0); z-index: 2; pointer-events: none; }
+@keyframes nlHeroFoto { from { opacity: 0; transform: translateX(60px) rotate(3deg) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes nlBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.nl-hero-foto { animation: nlHeroFoto 1.1s cubic-bezier(.2,.8,.2,1) .35s both, nlBob 7s ease-in-out 1.6s infinite; }
+@keyframes nlRisco { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
+.nl-h1 .u svg path { stroke-dasharray: 220; animation: nlRisco 1s cubic-bezier(.6,0,.2,1) 1.1s both; }
+.nl-btn--amarelo { position: relative; overflow: hidden; isolation: isolate; }
+.nl-btn--amarelo::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.6), transparent); transform: skewX(-20deg); animation: nlBrilho 4.5s ease-in-out 2s infinite; pointer-events: none; z-index: -1; }
+@keyframes nlBrilho { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+.nl-anim .nl-card.nl-rv:not(.is-in) { transform: translateY(44px) scale(.93) rotate(-1.5deg); }
+.nl-anim .nl-plan.nl-rv:not(.is-in) { transform: translateY(60px) scale(.94); }
+.nl-anim .nl-kicker.nl-rv:not(.is-in) { transform: translateX(-28px); }
+.nl-anim .nl-pets > .nl-rv.is-in:nth-child(2), .nl-anim .nl-planos > .nl-rv.is-in:nth-child(2), .nl-anim ol > .nl-rv.is-in:nth-child(2), .nl-anim .nl-fotos-row > .nl-rv.is-in:nth-child(2) { transition-delay: .12s; }
+.nl-anim .nl-pets > .nl-rv.is-in:nth-child(3), .nl-anim .nl-planos > .nl-rv.is-in:nth-child(3), .nl-anim ol > .nl-rv.is-in:nth-child(3), .nl-anim .nl-fotos-row > .nl-rv.is-in:nth-child(3) { transition-delay: .24s; }
+.nl-anim .nl-pets > .nl-rv.is-in:nth-child(4), .nl-anim ol > .nl-rv.is-in:nth-child(4), .nl-anim .nl-fotos-row > .nl-rv.is-in:nth-child(4) { transition-delay: .36s; }
+.nl-anim .nl-pets > .nl-rv.is-in:nth-child(5), .nl-anim .nl-fotos-row > .nl-rv.is-in:nth-child(5) { transition-delay: .48s; }
+.nl-anim .nl-pets > .nl-rv.is-in:nth-child(6) { transition-delay: .6s; }
+.nl-anim .nl-rv.is-in:hover { transition-delay: 0s; }
+.nl-anim .nl-plan.nl-rv.is-in:hover { transform: translateY(-8px); transition-duration: .35s; }
+.nl-plan > div:first-child { overflow: hidden; }
+.nl-plan img { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.nl-plan:hover img { transform: scale(1.07); }
+@keyframes nlBorda { 0%, 100% { outline-color: #F6C4C8; } 50% { outline-color: #EDB64F; } }
+.nl-plan.dest { animation: nlBorda 3s ease-in-out infinite; }
+@keyframes nlBalanca { 0%, 30%, 100% { transform: rotate(0); } 8% { transform: rotate(-6deg); } 16% { transform: rotate(5deg); } 24% { transform: rotate(-2deg); } }
+.nl-selo { animation: nlBalanca 3.2s ease-in-out 1s infinite; transform-origin: 20% 50%; }
+.nl-perfil .nl-ico { transition: transform .4s cubic-bezier(.3,1.5,.5,1); }
+.nl-perfil:hover .nl-ico { transform: rotate(8deg) scale(1.1); }
+.nl-anim .nl-phone-area .nl-bubble { transition: opacity .45s ease, transform .55s cubic-bezier(.3,1.5,.5,1); }
+.nl-anim .nl-phone-area:not(.is-in) .nl-bubble { opacity: 0; transform: translateY(14px) scale(.7); }
+.nl-anim .nl-phone-area.is-in .nl-bubble:nth-child(1) { transition-delay: .5s; }
+.nl-anim .nl-phone-area.is-in .nl-bubble:nth-child(2) { transition-delay: .75s; }
+.nl-anim .nl-phone-area.is-in .nl-bubble:nth-child(3) { transition-delay: 1s; }
+.nl-anim .nl-phone-area.is-in .nl-bubble:nth-child(4) { transition-delay: 1.25s; }
+.nl-anim .nl-phone-area.is-in .nl-bubble:nth-child(5) { transition-delay: 1.5s; }
+.nl-anim .nl-phone-area.is-in .nl-bubble:nth-child(6) { transition-delay: 1.75s; }
+.nl-anim .nl-phone-area.is-in .nl-bubble:nth-child(7) { transition-delay: 2s; }
+.nl-anim .nl-phone-area.is-in .nl-bubble:nth-child(8) { transition-delay: 2.25s; }
+@keyframes nlFone { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-1.5deg) translateY(-12px); } }
+.nl-phone { animation: nlFone 6s ease-in-out infinite; }
+.nl-sobre .nl-rv img { transition: transform 1.3s cubic-bezier(.2,.8,.2,1); }
+.nl-anim .nl-sobre .nl-rv:not(.is-in) img { transform: scale(1.15) translateY(24px); }
+.nl-sobre svg circle[stroke-dasharray] { transform-box: view-box; transform-origin: 50% 50%; animation: nlGira 40s linear infinite; }
+@keyframes nlEmpurra { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+.nl-swipe { animation: nlEmpurra 1.6s ease-in-out infinite; }
+@media (pointer: fine) {
+  .nl, .nl * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%234A1525' stroke='%23FFFFFF' stroke-width='1.6'%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3Cellipse cx='7.5' cy='13' rx='3' ry='3.8'/%3E%3Cellipse cx='13' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='24.5' cy='13' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") 16 8, auto; }
+  .nl a, .nl button, .nl summary, .nl label, .nl [role=button], .nl input[type=range] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%23EDB64F' stroke='%234A1525' stroke-width='1.6'%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3Cellipse cx='7.5' cy='13' rx='3' ry='3.8'/%3E%3Cellipse cx='13' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='24.5' cy='13' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") 16 8, pointer; }
+}
+.nl-pegada { position: fixed; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; pointer-events: none; z-index: 60; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%23F0AEB4' stroke='%23F0AEB4' stroke-width='1.6'%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3Cellipse cx='7.5' cy='13' rx='3' ry='3.8'/%3E%3Cellipse cx='13' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='24.5' cy='13' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; animation: nlPegada 1.5s ease-out forwards; }
+@keyframes nlPegada { 0% { opacity: 0; scale: .3; } 15% { opacity: .85; scale: 1; } 100% { opacity: 0; scale: .9; } }
 @media (max-width: 700px) {
   .nl-pets { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -24px; padding: 6px 24px 18px; scrollbar-width: none; }
   .nl-pets::-webkit-scrollbar { display: none; }
@@ -341,6 +393,80 @@ export const NaturalFeedingLanding: React.FC<NaturalFeedingLandingProps> = ({
     return () => io.disconnect();
   }, []);
 
+  /* Movimento extra: barra de leitura na faixa e números que sobem ao aparecer */
+  React.useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof window === 'undefined') return;
+    const barra = root.querySelector<HTMLElement>('.nl-progresso');
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (barra) barra.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    const reduz = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let io: IntersectionObserver | undefined;
+    if (!reduz && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target as HTMLElement;
+          obs.unobserve(el);
+          const alvo = Number(el.dataset.count);
+          if (!alvo) return;
+          const t0 = performance.now();
+          const passo = (t: number) => {
+            const k = Math.min(1, (t - t0) / 1300);
+            el.textContent = String(Math.round(alvo * (1 - Math.pow(1 - k, 3))));
+            if (k < 1) requestAnimationFrame(passo);
+          };
+          requestAnimationFrame(passo);
+        });
+      }, { threshold: 0.6 });
+      root.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+        if (Number(el.dataset.count)) el.textContent = '0';
+        obs.observe(el);
+      });
+      io = obs;
+    }
+    /* Patinhas: rastro de pegadas atrás do mouse (só com mouse, sem modo de movimento reduzido) */
+    let tiraPatas: (() => void) | undefined;
+    if (!reduz && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+      let ux = 0, uy = 0, lado = 1, temUltimo = false;
+      const onMove = (ev: MouseEvent) => {
+        if (!temUltimo) { ux = ev.clientX; uy = ev.clientY; temUltimo = true; return; }
+        const dx = ev.clientX - ux, dy = ev.clientY - uy;
+        if (dx * dx + dy * dy < 75 * 75) return;
+        const ang = Math.atan2(dy, dx);
+        lado = -lado;
+        const p = document.createElement('span');
+        p.className = 'nl-pegada';
+        p.setAttribute('aria-hidden', 'true');
+        const ox = Math.cos(ang + Math.PI / 2) * 7 * lado, oy = Math.sin(ang + Math.PI / 2) * 7 * lado;
+        p.style.transform = `translate(${ev.clientX + ox}px, ${ev.clientY + oy + 18}px) rotate(${ang * 180 / Math.PI + 90}deg)`;
+        document.body.appendChild(p);
+        p.addEventListener('animationend', () => p.remove());
+        ux = ev.clientX; uy = ev.clientY;
+      };
+      root.addEventListener('mousemove', onMove, { passive: true });
+      tiraPatas = () => {
+        root.removeEventListener('mousemove', onMove);
+        document.querySelectorAll('.nl-pegada').forEach((el) => el.remove());
+      };
+    }
+    return () => {
+      tiraPatas?.();
+      window.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      io?.disconnect();
+    };
+  }, []);
+
   const irParaPlanos = () => document.getElementById('planos')?.scrollIntoView({ behavior: 'smooth' });
   const ctaGeral = (pos: string) => openWhatsApp(MSG_GERAL, pos);
 
@@ -349,6 +475,7 @@ export const NaturalFeedingLanding: React.FC<NaturalFeedingLandingProps> = ({
       <style>{LOCAL_CSS}</style>
 
       <div className="nl-faixa" role="region" aria-label="O que eu atendo">
+        <span className="nl-progresso" aria-hidden="true" />
         <div className="nl-faixa-trilho">
           {[0, 1].map((g) => (
             <div key={g} className="nl-faixa-grupo" aria-hidden={g === 1 ? true : undefined}>
@@ -388,7 +515,7 @@ export const NaturalFeedingLanding: React.FC<NaturalFeedingLandingProps> = ({
               <div className="nl-offer-box">
                 <div className="nl-offer-price">
                   <span className="lbl">Já atendi</span>
-                  <span className="val"><small>+</small>200</span>
+                  <span className="val"><small>+</small><span data-count="200">200</span></span>
                   <span className="sub">pets em todo o Brasil</span>
                 </div>
                 <ul className="nl-offer-list">
@@ -471,7 +598,7 @@ export const NaturalFeedingLanding: React.FC<NaturalFeedingLandingProps> = ({
                 <div style={{ position: 'relative', aspectRatio: '16 / 6', background: '#FADADD' }}>
                   <img src={p.img} alt={p.imgAlt} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.imgPos, display: 'block' }} />
                   {p.selo && (
-                    <span style={{ position: 'absolute', top: 14, left: 14, background: p.destaque ? '#F6C4C8' : '#fff', color: '#4A1525', border: '2px solid #4A1525', fontWeight: 700, fontSize: 12, letterSpacing: '.06em', padding: '5px 12px', borderRadius: 999 }}>{p.selo}</span>
+                    <span className="nl-selo" style={{ position: 'absolute', top: 14, left: 14, background: p.destaque ? '#F6C4C8' : '#fff', color: '#4A1525', border: '2px solid #4A1525', fontWeight: 700, fontSize: 12, letterSpacing: '.06em', padding: '5px 12px', borderRadius: 999 }}>{p.selo}</span>
                   )}
                 </div>
                 <div style={{ padding: '24px 26px 28px', display: 'flex', flexDirection: 'column', gap: 14, flex: 1 }}>
@@ -491,7 +618,7 @@ export const NaturalFeedingLanding: React.FC<NaturalFeedingLandingProps> = ({
                       </span>
                     )}
                     <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: '.1em', color: '#8A2E45' }}>INVESTIMENTO</span>
-                    <span className="f-display" style={{ fontWeight: 700, fontSize: 50, lineHeight: 1, color: '#4A1525' }}><small style={{ fontSize: 24, marginRight: 4 }}>R$</small>{p.preco}</span>
+                    <span className="f-display" style={{ fontWeight: 700, fontSize: 50, lineHeight: 1, color: '#4A1525' }}><small style={{ fontSize: 24, marginRight: 4 }}>R$</small><span data-count={p.preco}>{p.preco}</span></span>
                     <span style={{ fontSize: 14, fontWeight: 700, color: '#8A2E45' }}>{p.parcela}</span>
                   </div>
                   {p.porDia && (
