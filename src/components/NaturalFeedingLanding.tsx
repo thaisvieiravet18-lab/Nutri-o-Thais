@@ -3,6 +3,7 @@ import './naturalLanding.css';
 import { Food, Plate, Wave, LineIcon, ICONS } from './LandingArt';
 
 import marmitasPetImg from '../assets/images/foto_marmitinhas.webp';
+import fotoNaturalCaseiraImg from '../assets/images/foto_natural_caseira.webp';
 import dietaMistaImg from '../assets/images/dieta_mista_1782078374551.jpg';
 import simTigelaImg from '../assets/images/simulador_tigela_natural.webp';
 import simRacaoImg from '../assets/images/simulador_racao.webp';
@@ -148,6 +149,7 @@ const CREDENCIAIS = ['Dra. Thais Vieira · CRMV-SP 55784', 'Pós-graduada em nut
 
 /* Seção 4 · linha de fotos */
 const FOTOS = [
+  { src: fotoNaturalCaseiraImg, alt: 'Porções de comida natural feita em casa, separadas em saquinhos para cada refeição', cap: 'Alimentação natural feita em casa', rot: '2deg' },
   { src: fotoCaoImg, alt: 'Cachorro preto e branco comendo no comedouro', cap: 'Cão comendo', rot: '-3deg' },
   { src: fotoGatoImg, alt: 'Gato branco comendo no comedouro', cap: 'Gato comendo', rot: '2deg' },
   { src: fotoPratoImg, alt: 'Comedouro com comida natural: purê de legumes e carne desfiada', cap: 'Prato montado', rot: '-1deg' },
@@ -196,7 +198,7 @@ const LOCAL_CSS = `
 .nl-plan.dest { box-shadow: 0 12px 0 -2px #F6C4C8; outline: 4px solid #F6C4C8; outline-offset: -1px; }
 .nl-plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; line-height: 1.45; color: #4A1525; }
 .nl-fotos-row { display: flex; gap: 18px; justify-content: center; padding: 8px 4px 18px; }
-.nl-fotos-row .nl-pola { width: 190px; flex: none; }
+.nl-fotos-row .nl-pola { width: 172px; flex: none; }
 @media (min-width: 1024px) {
   .nl-pets { grid-template-columns: repeat(5, 1fr); }
 }
@@ -254,7 +256,7 @@ const LOCAL_CSS = `
 .nl-anim .nl-pets > .nl-rv.is-in:nth-child(3), .nl-anim .nl-planos > .nl-rv.is-in:nth-child(3), .nl-anim ol > .nl-rv.is-in:nth-child(3), .nl-anim .nl-fotos-row > .nl-rv.is-in:nth-child(3) { transition-delay: .24s; }
 .nl-anim .nl-pets > .nl-rv.is-in:nth-child(4), .nl-anim ol > .nl-rv.is-in:nth-child(4), .nl-anim .nl-fotos-row > .nl-rv.is-in:nth-child(4) { transition-delay: .36s; }
 .nl-anim .nl-pets > .nl-rv.is-in:nth-child(5), .nl-anim .nl-fotos-row > .nl-rv.is-in:nth-child(5) { transition-delay: .48s; }
-.nl-anim .nl-pets > .nl-rv.is-in:nth-child(6) { transition-delay: .6s; }
+.nl-anim .nl-pets > .nl-rv.is-in:nth-child(6), .nl-anim .nl-fotos-row > .nl-rv.is-in:nth-child(6) { transition-delay: .6s; }
 .nl-anim .nl-rv.is-in:hover { transition-delay: 0s; }
 .nl-anim .nl-plan.nl-rv.is-in:hover { transform: translateY(-8px); transition-duration: .35s; }
 .nl-plan > div:first-child { overflow: hidden; }
