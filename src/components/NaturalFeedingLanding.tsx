@@ -223,7 +223,7 @@ const LOCAL_CSS = `
   .nl #depoimentos, .nl #duvidas { padding-bottom: 60px !important; }
   .nl .nl-h2 { font-size: 30px; }
   .nl-swipe { display: block; text-align: center; margin: -22px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #8A2E45; }
-  .nl-creds { flex-wrap: nowrap !important; overflow-x: auto; margin: 0 -24px; padding: 2px 24px 6px; scrollbar-width: none; }
+  .nl-creds { flex-wrap: nowrap !important; justify-content: flex-start !important; align-self: stretch; overflow-x: auto; margin: 0 -24px; padding: 2px 24px 6px; scrollbar-width: none; }
   .nl-creds::-webkit-scrollbar { display: none; }
   .nl-creds > span { flex: none; font-size: 13px !important; padding: 7px 12px !important; }
   .nl-planos { gap: 30px; }
@@ -282,10 +282,10 @@ const LOCAL_CSS = `
 @keyframes nlEmpurra { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
 .nl-swipe { animation: nlEmpurra 1.6s ease-in-out infinite; }
 @media (pointer: fine) {
-  .nl, .nl * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%234A1525' stroke='%23FFFFFF' stroke-width='1.6'%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3Cellipse cx='7.5' cy='13' rx='3' ry='3.8'/%3E%3Cellipse cx='13' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='24.5' cy='13' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") 16 8, auto; }
-  .nl a, .nl button, .nl summary, .nl label, .nl [role=button], .nl input[type=range] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%23EDB64F' stroke='%234A1525' stroke-width='1.6'%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3Cellipse cx='7.5' cy='13' rx='3' ry='3.8'/%3E%3Cellipse cx='13' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='24.5' cy='13' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") 16 8, pointer; }
+  .nl, .nl * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='translate%2816 16%29 scale%28.82%29 rotate%28-18%29 translate%28-16 -18.5%29'%3E%3Cg fill='%23F6C4C8' stroke='%234A1525' stroke-width='1.8' stroke-linejoin='round'%3E%3Cellipse cx='6.6' cy='14.2' rx='3.3' ry='4.1' transform='rotate%28-24 6.6 14.2%29'/%3E%3Cellipse cx='12.2' cy='8.6' rx='3.3' ry='4.1' transform='rotate%28-8 12.2 8.6%29'/%3E%3Cellipse cx='19.8' cy='8.6' rx='3.3' ry='4.1' transform='rotate%288 19.8 8.6%29'/%3E%3Cellipse cx='25.4' cy='14.2' rx='3.3' ry='4.1' transform='rotate%2824 25.4 14.2%29'/%3E%3Cpath d='M16 17.2c3.9 0 8.6 4.1 8.6 7.6 0 2.9-2.4 4.4-4.8 4.4-1.5 0-2.5-.7-3.8-.7s-2.3.7-3.8.7c-2.4 0-4.8-1.5-4.8-4.4 0-3.5 4.7-7.6 8.6-7.6z'/%3E%3C/g%3E%3Cg fill='%23fff' stroke='none' opacity='.75'%3E%3Cellipse cx='13.3' cy='21.6' rx='1.7' ry='1.1' transform='rotate%28-25 13.3 21.6%29'/%3E%3Ccircle cx='11.2' cy='7.4' r='.9'/%3E%3Ccircle cx='18.8' cy='7.4' r='.9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 15 6, auto; }
+  .nl a, .nl button, .nl summary, .nl label, .nl [role=button], .nl input[type=range] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='translate%2816 16%29 scale%28.82%29 rotate%28-18%29 translate%28-16 -18.5%29'%3E%3Cg fill='%23EDB64F' stroke='%234A1525' stroke-width='1.8' stroke-linejoin='round'%3E%3Cellipse cx='6.6' cy='14.2' rx='3.3' ry='4.1' transform='rotate%28-24 6.6 14.2%29'/%3E%3Cellipse cx='12.2' cy='8.6' rx='3.3' ry='4.1' transform='rotate%28-8 12.2 8.6%29'/%3E%3Cellipse cx='19.8' cy='8.6' rx='3.3' ry='4.1' transform='rotate%288 19.8 8.6%29'/%3E%3Cellipse cx='25.4' cy='14.2' rx='3.3' ry='4.1' transform='rotate%2824 25.4 14.2%29'/%3E%3Cpath d='M16 17.2c3.9 0 8.6 4.1 8.6 7.6 0 2.9-2.4 4.4-4.8 4.4-1.5 0-2.5-.7-3.8-.7s-2.3.7-3.8.7c-2.4 0-4.8-1.5-4.8-4.4 0-3.5 4.7-7.6 8.6-7.6z'/%3E%3C/g%3E%3Cg fill='%23fff' stroke='none' opacity='.75'%3E%3Cellipse cx='13.3' cy='21.6' rx='1.7' ry='1.1' transform='rotate%28-25 13.3 21.6%29'/%3E%3Ccircle cx='11.2' cy='7.4' r='.9'/%3E%3Ccircle cx='18.8' cy='7.4' r='.9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 15 6, pointer; }
 }
-.nl-pegada { position: fixed; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; pointer-events: none; z-index: 60; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%23F0AEB4' stroke='%23F0AEB4' stroke-width='1.6'%3E%3Cellipse cx='16' cy='21' rx='7' ry='6'/%3E%3Cellipse cx='7.5' cy='13' rx='3' ry='3.8'/%3E%3Cellipse cx='13' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='19' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='24.5' cy='13' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; animation: nlPegada 1.5s ease-out forwards; }
+.nl-pegada { position: fixed; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; pointer-events: none; z-index: 60; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='translate%2816 16%29 scale%28.82%29 rotate%280%29 translate%28-16 -18.5%29'%3E%3Cg fill='%23F0AEB4' stroke='%23F0AEB4' stroke-width='1.8' stroke-linejoin='round'%3E%3Cellipse cx='6.6' cy='14.2' rx='3.3' ry='4.1' transform='rotate%28-24 6.6 14.2%29'/%3E%3Cellipse cx='12.2' cy='8.6' rx='3.3' ry='4.1' transform='rotate%28-8 12.2 8.6%29'/%3E%3Cellipse cx='19.8' cy='8.6' rx='3.3' ry='4.1' transform='rotate%288 19.8 8.6%29'/%3E%3Cellipse cx='25.4' cy='14.2' rx='3.3' ry='4.1' transform='rotate%2824 25.4 14.2%29'/%3E%3Cpath d='M16 17.2c3.9 0 8.6 4.1 8.6 7.6 0 2.9-2.4 4.4-4.8 4.4-1.5 0-2.5-.7-3.8-.7s-2.3.7-3.8.7c-2.4 0-4.8-1.5-4.8-4.4 0-3.5 4.7-7.6 8.6-7.6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; animation: nlPegada 1.5s ease-out forwards; }
 @keyframes nlPegada { 0% { opacity: 0; scale: .3; } 15% { opacity: .85; scale: 1; } 100% { opacity: 0; scale: .9; } }
 @media (max-width: 700px) {
   .nl-pets { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -24px; padding: 6px 24px 18px; scrollbar-width: none; }
@@ -580,13 +580,13 @@ export const NaturalFeedingLanding: React.FC<NaturalFeedingLandingProps> = ({
             <h2 className="nl-h2" style={{ color: '#fff', maxWidth: 760 }}>Quanto acompanhamento o seu pet precisa?</h2>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: '#FADADD', maxWidth: 640 }}>O primeiro plano raramente é o último. Por isso, além da consulta, eu acompanho de perto quem precisa de ajustes.</p>
           </div>
-          <div className="nl-rv" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div className="nl-creds" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          <div className="nl-rv" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 14 }}>
+            <div className="nl-creds" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>
               {CREDENCIAIS.map((c) => (
                 <span key={c} style={{ background: 'rgba(246, 196, 200, 0.14)', border: '1.5px solid #F6C4C8', color: '#fff', fontWeight: 700, fontSize: 14, padding: '8px 14px', borderRadius: 999 }}>{c}</span>
               ))}
             </div>
-            <p style={{ margin: 0, fontSize: 16, lineHeight: 1.55, color: '#FADADD', maxWidth: 720 }}>
+            <p style={{ margin: '0 auto', fontSize: 16, lineHeight: 1.55, color: '#FADADD', maxWidth: 720 }}>
               <strong style={{ color: '#fff' }}>Cada plano é feito do zero, por mim, para um pet só.</strong> Nada de dieta pronta ou modelo copiado: eu calculo cada grama a partir do corpo, dos exames e da rotina do seu pet.
             </p>
           </div>
