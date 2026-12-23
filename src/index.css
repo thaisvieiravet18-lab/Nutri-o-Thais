@@ -47,15 +47,15 @@ body {
 
 /* Organic Card Shadow & Backdrop Blur Styles (Inspired by aesthetic reference) */
 .organic-card {
-  @apply bg-white border border-stone-200/50 shadow-[0_12px_36px_rgba(163,56,185,0.04),0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_18px_45px_rgba(163,56,185,0.08)] transition-all duration-500 rounded-[2.2rem];
+  @apply bg-white border border-stone-200/50 shadow-[0_12px_36px_rgba(138,46,69,0.04),0_2px_8px_rgba(0,0,0,0.02)] hover:shadow-[0_18px_45px_rgba(138,46,69,0.08)] transition-all duration-500 rounded-[2.2rem];
 }
 
 .dogup-card {
-  @apply bg-white rounded-[2rem] sm:rounded-[2.5rem] border border-stone-200/60 shadow-[0_15px_35px_rgba(163,56,185,0.04),0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_45px_rgba(163,56,185,0.08)] transition-all duration-300;
+  @apply bg-white rounded-[2rem] sm:rounded-[2.5rem] border border-stone-200/60 shadow-[0_15px_35px_rgba(138,46,69,0.04),0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_45px_rgba(138,46,69,0.08)] transition-all duration-300;
 }
 
 .bg-dot-pattern {
-  background-image: radial-gradient(rgba(163, 56, 185, 0.12) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(138, 46, 69, 0.12) 1.5px, transparent 1.5px);
   background-size: 18px 18px;
 }
 
@@ -73,7 +73,7 @@ body {
 }
 
 .gold-border {
-  border-color: rgba(163, 56, 185, 0.15);
+  border-color: rgba(138, 46, 69, 0.15);
 }
 
 /* Premium Light Spotlights */
@@ -89,12 +89,12 @@ body {
 
 /* Button Premium with deep Purple style */
 .btn-premium {
-  @apply relative overflow-hidden px-10 py-5 rounded-full font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:shadow-[0_12px_28px_rgba(163,56,185,0.15)] active:scale-98 flex items-center justify-center gap-2 border-none cursor-pointer text-white bg-[#4A1525] hover:bg-[#812099];
+  @apply relative overflow-hidden px-10 py-5 rounded-full font-bold text-sm tracking-wider uppercase transition-all duration-300 hover:shadow-[0_12px_28px_rgba(138,46,69,0.15)] active:scale-98 flex items-center justify-center gap-2 border-none cursor-pointer text-white bg-[#4A1525] hover:bg-[#6B1F35];
 }
 
 /* Premium action button style with scaling, distinct shadows, and sweep shine effect */
 .btn-premium-action {
-  @apply relative overflow-hidden transition-all duration-300 transform hover:scale-[1.03] active:scale-97 cursor-pointer hover:shadow-[0_12px_32px_rgba(163,56,185,0.35)] flex items-center justify-center gap-2 font-bold font-sans;
+  @apply relative overflow-hidden transition-all duration-300 transform hover:scale-[1.03] active:scale-97 cursor-pointer hover:shadow-[0_12px_32px_rgba(138,46,69,0.35)] flex items-center justify-center gap-2 font-bold font-sans;
 }
 
 @keyframes hoverShine {
@@ -163,13 +163,13 @@ body {
 }
 
 .modal-btn {
-  @apply w-full h-[54px] rounded-full text-white text-sm font-bold uppercase tracking-wider cursor-pointer transition-all shadow-[0_8px_20px_rgba(163,56,185,0.15)] hover:shadow-[0_12px_28px_rgba(163,56,185,0.22)] flex items-center justify-center gap-2;
+  @apply w-full h-[54px] rounded-full text-white text-sm font-bold uppercase tracking-wider cursor-pointer transition-all shadow-[0_8px_20px_rgba(138,46,69,0.15)] hover:shadow-[0_12px_28px_rgba(138,46,69,0.22)] flex items-center justify-center gap-2;
   background: #4A1525;
   border: none;
 }
 
 .modal-btn:hover {
-  @apply bg-[#812099] -translate-y-0.5;
+  @apply bg-[#6B1F35] -translate-y-0.5;
 }
 
 .modal-microcopy {
@@ -348,12 +348,12 @@ body {
   padding: 12px 12px 28px 12px;
   border: 2px solid #4A1525;
   border-radius: 12px;
-  box-shadow: 0 8px 0 rgba(46, 16, 72, 0.15);
+  box-shadow: 0 8px 0 rgba(74, 21, 37, 0.15);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .polaroid-frame:hover {
   transform: translateY(-10px) scale(1.04) rotate(0deg) !important;
-  box-shadow: 0 16px 0 rgba(46, 16, 72, 0.2);
+  box-shadow: 0 16px 0 rgba(74, 21, 37, 0.2);
   z-index: 30;
 }

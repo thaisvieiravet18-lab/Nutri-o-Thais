@@ -285,8 +285,6 @@ const LOCAL_CSS = `
   .nl, .nl * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='translate%2816 16%29 scale%28.82%29 rotate%28-18%29 translate%28-16 -18.5%29'%3E%3Cg fill='%23F6C4C8' stroke='%234A1525' stroke-width='1.8' stroke-linejoin='round'%3E%3Cellipse cx='6.6' cy='14.2' rx='3.3' ry='4.1' transform='rotate%28-24 6.6 14.2%29'/%3E%3Cellipse cx='12.2' cy='8.6' rx='3.3' ry='4.1' transform='rotate%28-8 12.2 8.6%29'/%3E%3Cellipse cx='19.8' cy='8.6' rx='3.3' ry='4.1' transform='rotate%288 19.8 8.6%29'/%3E%3Cellipse cx='25.4' cy='14.2' rx='3.3' ry='4.1' transform='rotate%2824 25.4 14.2%29'/%3E%3Cpath d='M16 17.2c3.9 0 8.6 4.1 8.6 7.6 0 2.9-2.4 4.4-4.8 4.4-1.5 0-2.5-.7-3.8-.7s-2.3.7-3.8.7c-2.4 0-4.8-1.5-4.8-4.4 0-3.5 4.7-7.6 8.6-7.6z'/%3E%3C/g%3E%3Cg fill='%23fff' stroke='none' opacity='.75'%3E%3Cellipse cx='13.3' cy='21.6' rx='1.7' ry='1.1' transform='rotate%28-25 13.3 21.6%29'/%3E%3Ccircle cx='11.2' cy='7.4' r='.9'/%3E%3Ccircle cx='18.8' cy='7.4' r='.9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 15 6, auto; }
   .nl a, .nl button, .nl summary, .nl label, .nl [role=button], .nl input[type=range] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='translate%2816 16%29 scale%28.82%29 rotate%28-18%29 translate%28-16 -18.5%29'%3E%3Cg fill='%23EDB64F' stroke='%234A1525' stroke-width='1.8' stroke-linejoin='round'%3E%3Cellipse cx='6.6' cy='14.2' rx='3.3' ry='4.1' transform='rotate%28-24 6.6 14.2%29'/%3E%3Cellipse cx='12.2' cy='8.6' rx='3.3' ry='4.1' transform='rotate%28-8 12.2 8.6%29'/%3E%3Cellipse cx='19.8' cy='8.6' rx='3.3' ry='4.1' transform='rotate%288 19.8 8.6%29'/%3E%3Cellipse cx='25.4' cy='14.2' rx='3.3' ry='4.1' transform='rotate%2824 25.4 14.2%29'/%3E%3Cpath d='M16 17.2c3.9 0 8.6 4.1 8.6 7.6 0 2.9-2.4 4.4-4.8 4.4-1.5 0-2.5-.7-3.8-.7s-2.3.7-3.8.7c-2.4 0-4.8-1.5-4.8-4.4 0-3.5 4.7-7.6 8.6-7.6z'/%3E%3C/g%3E%3Cg fill='%23fff' stroke='none' opacity='.75'%3E%3Cellipse cx='13.3' cy='21.6' rx='1.7' ry='1.1' transform='rotate%28-25 13.3 21.6%29'/%3E%3Ccircle cx='11.2' cy='7.4' r='.9'/%3E%3Ccircle cx='18.8' cy='7.4' r='.9'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 15 6, pointer; }
 }
-.nl-pegada { position: fixed; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; pointer-events: none; z-index: 60; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='translate%2816 16%29 scale%28.82%29 rotate%280%29 translate%28-16 -18.5%29'%3E%3Cg fill='%23F0AEB4' stroke='%23F0AEB4' stroke-width='1.8' stroke-linejoin='round'%3E%3Cellipse cx='6.6' cy='14.2' rx='3.3' ry='4.1' transform='rotate%28-24 6.6 14.2%29'/%3E%3Cellipse cx='12.2' cy='8.6' rx='3.3' ry='4.1' transform='rotate%28-8 12.2 8.6%29'/%3E%3Cellipse cx='19.8' cy='8.6' rx='3.3' ry='4.1' transform='rotate%288 19.8 8.6%29'/%3E%3Cellipse cx='25.4' cy='14.2' rx='3.3' ry='4.1' transform='rotate%2824 25.4 14.2%29'/%3E%3Cpath d='M16 17.2c3.9 0 8.6 4.1 8.6 7.6 0 2.9-2.4 4.4-4.8 4.4-1.5 0-2.5-.7-3.8-.7s-2.3.7-3.8.7c-2.4 0-4.8-1.5-4.8-4.4 0-3.5 4.7-7.6 8.6-7.6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; animation: nlPegada 1.5s ease-out forwards; }
-@keyframes nlPegada { 0% { opacity: 0; scale: .3; } 15% { opacity: .85; scale: 1; } 100% { opacity: 0; scale: .9; } }
 @media (max-width: 700px) {
   .nl-pets { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -24px; padding: 6px 24px 18px; scrollbar-width: none; }
   .nl-pets::-webkit-scrollbar { display: none; }
@@ -432,33 +430,7 @@ export const NaturalFeedingLanding: React.FC<NaturalFeedingLandingProps> = ({
       });
       io = obs;
     }
-    /* Patinhas: rastro de pegadas atrás do mouse (só com mouse, sem modo de movimento reduzido) */
-    let tiraPatas: (() => void) | undefined;
-    if (!reduz && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-      let ux = 0, uy = 0, lado = 1, temUltimo = false;
-      const onMove = (ev: MouseEvent) => {
-        if (!temUltimo) { ux = ev.clientX; uy = ev.clientY; temUltimo = true; return; }
-        const dx = ev.clientX - ux, dy = ev.clientY - uy;
-        if (dx * dx + dy * dy < 75 * 75) return;
-        const ang = Math.atan2(dy, dx);
-        lado = -lado;
-        const p = document.createElement('span');
-        p.className = 'nl-pegada';
-        p.setAttribute('aria-hidden', 'true');
-        const ox = Math.cos(ang + Math.PI / 2) * 7 * lado, oy = Math.sin(ang + Math.PI / 2) * 7 * lado;
-        p.style.transform = `translate(${ev.clientX + ox}px, ${ev.clientY + oy + 18}px) rotate(${ang * 180 / Math.PI + 90}deg)`;
-        document.body.appendChild(p);
-        p.addEventListener('animationend', () => p.remove());
-        ux = ev.clientX; uy = ev.clientY;
-      };
-      root.addEventListener('mousemove', onMove, { passive: true });
-      tiraPatas = () => {
-        root.removeEventListener('mousemove', onMove);
-        document.querySelectorAll('.nl-pegada').forEach((el) => el.remove());
-      };
-    }
     return () => {
-      tiraPatas?.();
       window.removeEventListener('scroll', onScroll);
       if (raf) cancelAnimationFrame(raf);
       io?.disconnect();

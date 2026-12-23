@@ -43,7 +43,34 @@ export const WhatsAppFloat = () => {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-none" id="contact-floats">
+    <>
+    {/* Celular: barra fixa e fina no rodapé, sem tampar o conteúdo (a página ganha espaço embaixo) */}
+    <style>{`@media (max-width: 639px) { body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }`}</style>
+    <div
+      className="sm:hidden fixed inset-x-0 bottom-0 z-40 bg-[#4A1525] border-t-2 border-[#EDB64F] px-3 pt-2.5 flex items-center gap-2.5 shadow-[0_-8px_24px_rgba(74,21,37,0.25)]"
+      style={{ paddingBottom: 'calc(10px + env(safe-area-inset-bottom))' }}
+      id="contact-bar-mobile"
+    >
+      <button
+        type="button"
+        onClick={handleWhatsAppClick}
+        className="flex-1 min-h-[52px] rounded-full bg-[#25D366] text-[#0B3B1E] font-bold text-[15px] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
+        aria-label="Falar com a Dra. Thais no WhatsApp"
+      >
+        <MessageCircle size={20} aria-hidden="true" />
+        <span>Falar com a Dra. Thais no WhatsApp</span>
+      </button>
+      <button
+        type="button"
+        onClick={handleInstagramClick}
+        className="w-[52px] h-[52px] shrink-0 rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white flex items-center justify-center active:scale-95 transition-transform"
+        aria-label="Instagram @thaisvieiravet"
+      >
+        <Instagram size={22} aria-hidden="true" />
+      </button>
+    </div>
+
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 hidden sm:flex flex-col items-end gap-2.5 pointer-events-none" id="contact-floats">
       
       {/* Balloon notification for WhatsApp or overall welcome - hidden on mobile to avoid covering CTAs/texts */}
       <AnimatePresence>
@@ -149,5 +176,6 @@ export const WhatsAppFloat = () => {
 
       </div>
     </div>
+    </>
   );
 };

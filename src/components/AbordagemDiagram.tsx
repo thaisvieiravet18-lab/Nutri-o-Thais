@@ -129,29 +129,29 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
       desc: "Escolha criteriosa da melhor ração do mercado (Super Premium ou Premium Especial) e cálculo exato de quantidade para manter o peso ideal.",
       icon: <Bone size={18} />,
       img: "https://petcare.com.br/wp-content/uploads/2023/08/cachorro-branco-e-marrom-faminto-com-orelhas-grandes-e-olhos-castanhos-prontos-para-comer-uma-tigela-cheia-de-comida-1.jpg",
-      accentColor: "from-indigo-500 to-purple-600",
+      accentColor: "from-[#8A2E45] to-[#4A1525]",
       leftFeatures: [
         {
           title: "Seleção Crítica",
           desc: "Não indicamos marcas por publicidade. Analisamos rótulos para indicar uma ração com proteínas de alta qualidade.",
-          icon: <ShieldCheck className="text-indigo-500" size={24} />
+          icon: <ShieldCheck className="text-[#8A2E45]" size={24} />
         },
         {
           title: "Cálculo Calórico Exato",
           desc: "Ajuste preciso das gramas diárias para a idade, nível de atividade e peso ideal do seu companheiro.",
-          icon: <Scale className="text-indigo-500" size={24} />
+          icon: <Scale className="text-[#8A2E45]" size={24} />
         }
       ],
       rightFeatures: [
         {
           title: "Fórmulas Específicas",
           desc: "Orientação de rações de alta nutrição para a fase de vida, porte e nível de atividade do seu pet.",
-          icon: <Heart className="text-indigo-500" size={24} />
+          icon: <Heart className="text-[#8A2E45]" size={24} />
         },
         {
           title: "Controle do Peso Ideal",
           desc: "Mais segurança de que seu pet consome o volume exato, mantendo o equilíbrio nutricional com acompanhamento individual.",
-          icon: <Compass className="text-indigo-500" size={24} />
+          icon: <Compass className="text-[#8A2E45]" size={24} />
         }
       ]
     }
@@ -163,7 +163,7 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
     <div className="mt-16 pt-12 border-t border-stone-200/50" id="abordagem-nutricional">
       {/* HEADER DA SEÇÃO */}
       <div className="text-center mb-12 max-w-3xl mx-auto space-y-4">
-        <span className="text-[11px] font-black text-[#a338b9] tracking-[0.25em] uppercase font-sans block">
+        <span className="text-[11px] font-black text-[#8A2E45] tracking-[0.25em] uppercase font-sans block">
           Como Alimentar seu Companheiro
         </span>
         <h3 className="text-3xl md:text-5xl font-black text-[#111827] font-display uppercase tracking-tight">
@@ -186,8 +186,8 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
                 onClick={() => handleTabClick(modeKey)}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs md:text-sm font-bold tracking-tight transition-all duration-300 whitespace-nowrap outline-none cursor-pointer ${
                   isActive
-                    ? "bg-white text-[#a338b9] shadow-md"
-                    : "text-stone-600 hover:text-[#a338b9] hover:bg-white/50"
+                    ? "bg-white text-[#8A2E45] shadow-md"
+                    : "text-stone-600 hover:text-[#8A2E45] hover:bg-white/50"
                 }`}
                 id={`tab-abordagem-${modeKey}`}
               >
@@ -302,10 +302,10 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
                 {/* Divisor vertical e pegador interativo com efeito visual */}
                 <div 
                   style={{ left: `${sliderPercentage}%` }}
-                  className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_12px_rgba(255,255,255,0.9),0_0_15px_rgba(163,56,185,0.7)] z-20 pointer-events-none -translate-x-1/2"
+                  className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_12px_rgba(255,255,255,0.9),0_0_15px_rgba(138,46,69,0.7)] z-20 pointer-events-none -translate-x-1/2"
                 >
-                  <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-[#a338b9] shadow-lg border-2 border-[#a338b9]/50 flex items-center justify-center pointer-events-none">
-                    <Sparkles size={14} className="fill-[#a338b9] text-[#a338b9]" />
+                  <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white text-[#8A2E45] shadow-lg border-2 border-[#8A2E45]/50 flex items-center justify-center pointer-events-none">
+                    <Sparkles size={14} className="fill-[#8A2E45] text-[#8A2E45]" />
                   </div>
                 </div>
 
@@ -329,7 +329,7 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
                   </>
                 ) : (
                   <>
-                    <Sparkles size={13} className="text-[#a338b9]" />
+                    <Sparkles size={13} className="text-[#8A2E45]" />
                     <span>Transição: {sliderPercentage}% Comida Natural • {100 - sliderPercentage}% Ração</span>
                   </>
                 )}
@@ -342,7 +342,7 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
             {/* Controle deslizante horizontal de apoio (mobile & desktop) */}
             <div className="mt-2.5 w-full max-w-[280px] sm:max-w-[320px] px-2 flex flex-col items-center gap-1 select-none">
               <div className="flex items-center justify-between w-full text-[10px] font-bold text-stone-600">
-                <span className={sliderPercentage <= 25 ? "text-[#a338b9] font-black" : ""}>Ração (0%)</span>
+                <span className={sliderPercentage <= 25 ? "text-[#8A2E45] font-black" : ""}>Ração (0%)</span>
                 <span className={sliderPercentage > 25 && sliderPercentage < 75 ? "text-amber-600 font-black" : ""}>Mista (50%)</span>
                 <span className={sliderPercentage >= 75 ? "text-emerald-600 font-black" : ""}>Natural (100%)</span>
               </div>
@@ -358,7 +358,7 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
                   else if (val < 67) setActiveMode("mista");
                   else setActiveMode("natural");
                 }}
-                className="w-full accent-[#a338b9] cursor-pointer h-2 bg-stone-200 rounded-lg"
+                className="w-full accent-[#8A2E45] cursor-pointer h-2 bg-stone-200 rounded-lg"
                 aria-label="Controle de transição entre ração e comida natural"
               />
             </div>
@@ -402,7 +402,7 @@ export function AbordagemDiagram({ openConsulta }: AbordagemDiagramProps) {
       <div className="text-center mt-16">
         <button
           onClick={() => openConsulta("online")}
-          className="inline-flex items-center gap-2 bg-[#a338b9] hover:bg-[#812099] text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#8A2E45] hover:bg-[#6B1F35] text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
           id="btn-abordagem-cta"
         >
           <Sparkles size={16} /> Planejar alimentação do meu pet

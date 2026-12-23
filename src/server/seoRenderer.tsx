@@ -44,11 +44,27 @@ export function getSeoDataForPath(pathname: string): SeoData {
             '@type': 'Country',
             'name': 'Brasil'
           },
+          'priceRange': 'R$ 290 - R$ 997',
+          'availableLanguage': 'pt-BR',
+          'sameAs': ['https://www.instagram.com/thaisvieiravet'],
+          'knowsAbout': ['nutrição veterinária', 'alimentação natural para cães e gatos', 'emagrecimento de cães e gatos', 'dieta para doença renal', 'dieta para pancreatite', 'pets seletivos', 'ração para cães e gatos'],
           'founder': {
             '@type': 'Person',
             'name': 'Dra. Thais Vieira',
-            'jobTitle': 'Médica Veterinária (CRMV-SP 55784)'
+            'jobTitle': 'Médica Veterinária (CRMV-SP 55784), pós-graduada em nutrição animal',
+            'sameAs': ['https://www.instagram.com/thaisvieiravet']
           }
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          'mainEntity': [
+            ['A consulta é online? Atende todo o Brasil?', 'Sim. Atendo por WhatsApp ou Google Meet, em qualquer cidade do Brasil. Você não precisa sair de casa nem levar o pet a lugar nenhum.'],
+            ['Meu pet tem doença renal, pancreatite ou gastrite. Você atende?', 'Sim, no Programa Clínico. Eu analiso os exames e monto a dieta junto com o tratamento do veterinário dele.'],
+            ['Atende gatos?', 'Sim, cães e gatos, de filhotes a idosos.'],
+            ['Meu pet não come ração. Posso oferecer comida natural?', 'Sim. O plano pode ser só de comida natural, só de ração ou misto, com tudo calculado.'],
+            ['O plano substitui o veterinário?', 'Não. A alimentação faz parte do tratamento, e eu trabalho junto com o veterinário do seu pet.']
+          ].map(([q, a]) => ({ '@type': 'Question', 'name': q, 'acceptedAnswer': { '@type': 'Answer', 'text': a } }))
         },
         {
           '@context': 'https://schema.org',
@@ -63,7 +79,7 @@ export function getSeoDataForPath(pathname: string): SeoData {
   // 2. Blog Index Page
   if (cleanPath === '/blog') {
     const title = 'Blog de Nutrição Veterinária | Dra. Thais Vieira';
-    const description = 'Artigos e guias práticos sobre alimentação natural, escolha de ração, nutrição para gatos e filhotes por Dra. Thais Vieira.';
+    const description = 'Artigos da nutricionista veterinária Dra. Thais Vieira sobre alimentação natural, escolha de ração, emagrecimento e nutrição de cães, gatos e filhotes.';
     const canonicalUrl = `${DOMAIN}/blog`;
     const h1 = 'Blog de Nutrição Veterinária';
 

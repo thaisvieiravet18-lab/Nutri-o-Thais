@@ -35,7 +35,7 @@ export function PrivacyPolicyModal({ isOpen, onClose, defaultTab = 'privacy' }: 
           {/* Header */}
           <div className="p-6 border-b border-stone-800 flex items-center justify-between bg-stone-900/90">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#a338b9]/20 border border-[#a338b9]/30 flex items-center justify-center text-[#ff2eb7]">
+              <div className="w-10 h-10 rounded-2xl bg-[#8A2E45]/20 border border-[#8A2E45]/30 flex items-center justify-center text-[#D9637A]">
                 <Shield size={20} />
               </div>
               <div>
@@ -58,7 +58,7 @@ export function PrivacyPolicyModal({ isOpen, onClose, defaultTab = 'privacy' }: 
               onClick={() => setActiveTab('privacy')}
               className={`pb-3 text-xs sm:text-sm font-semibold flex items-center gap-2 border-b-2 transition-all cursor-pointer bg-transparent ${
                 activeTab === 'privacy'
-                  ? 'border-[#ff2eb7] text-white'
+                  ? 'border-[#D9637A] text-white'
                   : 'border-transparent text-stone-400 hover:text-stone-200'
               }`}
             >
@@ -69,7 +69,7 @@ export function PrivacyPolicyModal({ isOpen, onClose, defaultTab = 'privacy' }: 
               onClick={() => setActiveTab('terms')}
               className={`pb-3 text-xs sm:text-sm font-semibold flex items-center gap-2 border-b-2 transition-all cursor-pointer bg-transparent ${
                 activeTab === 'terms'
-                  ? 'border-[#ff2eb7] text-white'
+                  ? 'border-[#D9637A] text-white'
                   : 'border-transparent text-stone-400 hover:text-stone-200'
               }`}
             >

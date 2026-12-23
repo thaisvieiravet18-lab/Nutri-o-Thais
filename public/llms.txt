@@ -1,8 +1,8 @@
 # Dra. Thais Vieira | Nutrição Veterinária
 
-> Consultas de nutrição veterinária online e presencial (São Paulo) para cães e gatos, conduzidas pela Dra. Thais Vieira, médica veterinária com pós-graduação em nutrição animal (CRMV-SP 55784). Planos alimentares personalizados com alimentação natural balanceada, ração de alta qualidade ou dieta mista, respeitando a rotina e o perfil nutricional de cada pet.
+> Consultas de nutrição veterinária online para cães e gatos, conduzidas pela Dra. Thais Vieira, médica veterinária com pós-graduação em nutrição animal (CRMV-SP 55784). Planos alimentares personalizados com alimentação natural balanceada, ração de alta qualidade ou dieta mista, respeitando a rotina e o perfil nutricional de cada pet.
 
-A Dra. Thais Vieira atende tutores de cães e gatos em todo o Brasil (consulta online por videochamada) e presencialmente em São Paulo capital. Não possui vínculo com marcas de ração, garantindo recomendações isentas e focadas na saúde e longevidade do pet.
+A Dra. Thais Vieira atende tutores de cães e gatos em todo o Brasil (atendimento exclusivamente online, por videochamada ou WhatsApp). Não possui vínculo com marcas de ração, garantindo recomendações isentas e focadas na saúde e longevidade do pet.
 
 ## Serviços
 - Página inicial (https://nutricaoveterinariathais.com.br/): Visão geral dos serviços de nutrição veterinária, formatos de atendimento e perguntas frequentes.
@@ -10,4 +10,4 @@ A Dra. Thais Vieira atende tutores de cães e gatos em todo o Brasil (consulta o
 
 ## Sobre
 - Profissional: Dra. Thais Vieira, médica veterinária, CRMV-SP 55784.
-- Atendimento: online (todo o Brasil) e presencial (São Paulo capital).
+- Atendimento: exclusivamente online, para todo o Brasil.

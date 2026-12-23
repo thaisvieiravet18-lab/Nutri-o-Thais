@@ -65,7 +65,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
     const flushList = () => {
       if (currentList.length > 0) {
         elements.push(
-          <ul key={`ul-${keyIdx++}`} className="space-y-2.5 my-5 pl-6 list-disc text-[#2E1048]/90 text-base md:text-lg leading-relaxed font-medium">
+          <ul key={`ul-${keyIdx++}`} className="space-y-2.5 my-5 pl-6 list-disc text-[#4A1525]/90 text-base md:text-lg leading-relaxed font-medium">
             {currentList.map((item, idx) => (
               <li key={idx} dangerouslySetInnerHTML={{ __html: parseInlineFormatting(item) }} />
             ))}
@@ -91,27 +91,27 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
 
       if (trimmed.startsWith('## ')) {
         elements.push(
-          <h2 key={`h2-${keyIdx++}`} className="font-display font-bold text-2xl sm:text-3xl text-[#2E1048] mt-10 mb-4 pt-6 border-t-2 border-[#F4EAFB] text-left leading-tight">
+          <h2 key={`h2-${keyIdx++}`} className="font-display font-bold text-2xl sm:text-3xl text-[#4A1525] mt-10 mb-4 pt-6 border-t-2 border-[#FADADD] text-left leading-tight">
             {trimmed.replace('## ', '')}
           </h2>
         );
       } else if (trimmed.startsWith('### ')) {
         elements.push(
-          <h3 key={`h3-${keyIdx++}`} className="font-display font-bold text-xl sm:text-2xl text-[#A338B9] mt-8 mb-3 text-left">
+          <h3 key={`h3-${keyIdx++}`} className="font-display font-bold text-xl sm:text-2xl text-[#8A2E45] mt-8 mb-3 text-left">
             {trimmed.replace('### ', '')}
           </h3>
         );
       } else if (trimmed.startsWith('> ')) {
         elements.push(
-          <blockquote key={`bq-${keyIdx++}`} className="bg-[#FAF2FF] border-l-4 border-[#A338B9] p-5 rounded-r-2xl my-6 text-[#2E1048] text-base md:text-lg font-medium italic text-left shadow-sm">
+          <blockquote key={`bq-${keyIdx++}`} className="bg-[#FDF4F1] border-l-4 border-[#8A2E45] p-5 rounded-r-2xl my-6 text-[#4A1525] text-base md:text-lg font-medium italic text-left shadow-sm">
             <span dangerouslySetInnerHTML={{ __html: parseInlineFormatting(trimmed.replace('> ', '')) }} />
           </blockquote>
         );
       } else if (trimmed === '---') {
-        elements.push(<hr key={`hr-${keyIdx++}`} className="my-8 border-t-2 border-[#E4CCF2]" />);
+        elements.push(<hr key={`hr-${keyIdx++}`} className="my-8 border-t-2 border-[#F6C4C8]" />);
       } else {
         elements.push(
-          <p key={`p-${keyIdx++}`} className="text-[#2E1048]/90 text-base md:text-lg leading-relaxed mb-5 text-left font-sans">
+          <p key={`p-${keyIdx++}`} className="text-[#4A1525]/90 text-base md:text-lg leading-relaxed mb-5 text-left font-sans">
             <span dangerouslySetInnerHTML={{ __html: parseInlineFormatting(trimmed) }} />
           </p>
         );
@@ -124,13 +124,13 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
 
   const parseInlineFormatting = (text: string) => {
     // Bold formatting **text**
-    let formatted = text.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-[#2E1048]">$1</strong>');
+    let formatted = text.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-[#4A1525]">$1</strong>');
     // Italic formatting *text*
     formatted = formatted.replace(/\*(.*?)\*/g, '<em class="italic">$1</em>');
     // Internal markdown links [anchor](url)
     formatted = formatted.replace(
       /\[(.*?)\]\((.*?)\)/g,
-      '<a href="$2" class="text-[#A338B9] font-bold underline hover:text-[#6A1FB0] transition-colors internal-blog-link">$1</a>'
+      '<a href="$2" class="text-[#8A2E45] font-bold underline hover:text-[#6B1F35] transition-colors internal-blog-link">$1</a>'
     );
     return formatted;
   };
@@ -149,38 +149,38 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFBF2] pt-24 pb-20 text-[#2E1048] font-sans relative selection:bg-[#FFD447] selection:text-[#2E1048]">
+    <div className="min-h-screen bg-[#FFFBF2] pt-24 pb-20 text-[#4A1525] font-sans relative selection:bg-[#EDB64F] selection:text-[#4A1525]">
       
       {/* Subtle Warm Gradient Ambient Layers */}
       <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
         <div className="absolute top-[2%] left-[-8%] w-[50vw] h-[50vw] rounded-full bg-[#FFEADA]/50 blur-[130px] opacity-70" />
-        <div className="absolute top-[30%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#F2DEF8]/40 blur-[140px] opacity-60" />
+        <div className="absolute top-[30%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#FCE8EA]/40 blur-[140px] opacity-60" />
         <div className="absolute bottom-[10%] left-[-5%] w-[45vw] h-[45vw] rounded-full bg-[#FFF0E6]/50 blur-[130px] opacity-70" />
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
         
         {/* Navigation Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#2E1048]/70 mb-8 text-left flex-wrap">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#4A1525]/70 mb-8 text-left flex-wrap">
           <button
             onClick={onNavigateBlog}
-            className="btn-ludico-branco text-xs font-bold py-1.5 px-3.5 rounded-full flex items-center gap-1.5 border-2 border-[#2E1048] shadow-[0_2px_0_#2E1048] cursor-pointer"
+            className="btn-ludico-branco text-xs font-bold py-1.5 px-3.5 rounded-full flex items-center gap-1.5 border-2 border-[#4A1525] shadow-[0_2px_0_#4A1525] cursor-pointer"
           >
             <ArrowLeft size={14} />
             <span>Voltar ao Blog</span>
           </button>
           <span>/</span>
-          <span className="bg-[#F4EAFB] text-[#A338B9] border border-[#E4CCF2] font-bold px-2.5 py-0.5 rounded-full text-[11px]">
+          <span className="bg-[#FADADD] text-[#8A2E45] border border-[#F6C4C8] font-bold px-2.5 py-0.5 rounded-full text-[11px]">
             {article.category}
           </span>
           <span>/</span>
-          <span className="text-[#2E1048] font-bold truncate max-w-[240px]">
+          <span className="text-[#4A1525] font-bold truncate max-w-[240px]">
             {article.title}
           </span>
         </div>
 
         {/* Featured Hero Banner Image */}
-        <div className="rounded-[32px] overflow-hidden border-2 border-[#2E1048] shadow-[0_8px_0_#2E1048] mb-8 bg-[#F4EAFB] aspect-[16/9] max-h-[460px] relative">
+        <div className="rounded-[32px] overflow-hidden border-2 border-[#4A1525] shadow-[0_8px_0_#4A1525] mb-8 bg-[#FADADD] aspect-[16/9] max-h-[460px] relative">
           <img
             src={article.image}
             alt={article.imageAlt}
@@ -189,7 +189,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
             loading="eager"
             decoding="async"
           />
-          <span className="absolute top-4 left-4 bg-[#FFD447] text-[#2E1048] border-2 border-[#2E1048] font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-[0_3px_0_#2E1048]">
+          <span className="absolute top-4 left-4 bg-[#EDB64F] text-[#4A1525] border-2 border-[#4A1525] font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-[0_3px_0_#4A1525]">
             {article.category}
           </span>
         </div>
@@ -197,33 +197,33 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
         {/* Article Meta Header */}
         <header className="text-left space-y-4 mb-8">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-bold text-[#A338B9] bg-[#F4EAFB] border border-[#E4CCF2] px-3 py-1 rounded-full flex items-center gap-1.5">
+            <span className="text-xs font-bold text-[#8A2E45] bg-[#FADADD] border border-[#F6C4C8] px-3 py-1 rounded-full flex items-center gap-1.5">
               <Calendar size={13} /> {article.publishDate}
             </span>
-            <span className="text-xs font-bold text-[#2E1048]/80 bg-white border border-[#2E1048]/30 px-3 py-1 rounded-full flex items-center gap-1.5">
-              <Clock size={13} className="text-[#A338B9]" /> {article.readTime}
+            <span className="text-xs font-bold text-[#4A1525]/80 bg-white border border-[#4A1525]/30 px-3 py-1 rounded-full flex items-center gap-1.5">
+              <Clock size={13} className="text-[#8A2E45]" /> {article.readTime}
             </span>
           </div>
 
-          <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-[#2E1048] tracking-tight leading-tight">
+          <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-[#4A1525] tracking-tight leading-tight">
             {article.title}
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-[#2E1048]/85 font-medium leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-[#4A1525]/85 font-medium leading-relaxed">
             {article.summary}
           </p>
 
           {/* Author Card */}
-          <div className="flex items-center justify-between gap-4 p-4 sm:p-5 bg-[#FAF2FF] border-2 border-[#2E1048] rounded-2xl shadow-[0_4px_0_#2E1048] my-6">
+          <div className="flex items-center justify-between gap-4 p-4 sm:p-5 bg-[#FDF4F1] border-2 border-[#4A1525] rounded-2xl shadow-[0_4px_0_#4A1525] my-6">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-[#A338B9] text-white border-2 border-[#2E1048] shadow-[0_2px_0_#2E1048] flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-xl bg-[#8A2E45] text-white border-2 border-[#4A1525] shadow-[0_2px_0_#4A1525] flex items-center justify-center font-bold">
                 <User size={22} />
               </div>
               <div className="flex flex-col text-left">
-                <span className="text-sm font-bold text-[#2E1048]">
-                  {article.author.name} <span className="text-xs font-semibold text-[#A338B9]">• {article.author.crmv || 'CRMV-SP 55784'}</span>
+                <span className="text-sm font-bold text-[#4A1525]">
+                  {article.author.name} <span className="text-xs font-semibold text-[#8A2E45]">• {article.author.crmv || 'CRMV-SP 55784'}</span>
                 </span>
-                <span className="text-xs font-bold text-[#6A1FB0]">
+                <span className="text-xs font-bold text-[#6B1F35]">
                   {article.author.role}
                 </span>
               </div>
@@ -239,7 +239,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
                     alert('Link copiado para a área de transferência!');
                   }
                 }}
-                className="btn-ludico-branco p-2.5 rounded-xl border-2 border-[#2E1048] shadow-[0_2px_0_#2E1048] text-[#2E1048] cursor-pointer"
+                className="btn-ludico-branco p-2.5 rounded-xl border-2 border-[#4A1525] shadow-[0_2px_0_#4A1525] text-[#4A1525] cursor-pointer"
                 title="Compartilhar Artigo"
               >
                 <Share2 size={16} />
@@ -251,16 +251,16 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
         {/* Article Body */}
         <div
           onClick={handleContainerClick}
-          className="bg-white border-2 border-[#2E1048] rounded-[32px] p-6 sm:p-10 md:p-12 shadow-[0_8px_0_#2E1048] mb-12"
+          className="bg-white border-2 border-[#4A1525] rounded-[32px] p-6 sm:p-10 md:p-12 shadow-[0_8px_0_#4A1525] mb-12"
         >
           {renderFormattedMarkdown(article.contentMarkdown)}
         </div>
 
         {/* Playful DogUp Consultation Conversion Card */}
-        <section className="bg-[#A338B9] text-white rounded-[32px] border-2 border-[#2E1048] shadow-[0_8px_0_#2E1048] p-8 sm:p-10 my-10 text-left relative overflow-hidden">
+        <section className="bg-[#8A2E45] text-white rounded-[32px] border-2 border-[#4A1525] shadow-[0_8px_0_#4A1525] p-8 sm:p-10 my-10 text-left relative overflow-hidden">
           
           <div className="relative z-10 space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 bg-[#FFD447] text-[#2E1048] border-2 border-[#2E1048] shadow-[0_2px_0_#2E1048] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-1.5 bg-[#EDB64F] text-[#4A1525] border-2 border-[#4A1525] shadow-[0_2px_0_#4A1525] px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
               <Sparkles size={14} />
               <span>Consulta Nutricional Online • CRMV-SP 55784</span>
             </div>
@@ -276,7 +276,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <button
                 onClick={() => onOpenConsulta('online')}
-                className="btn-ludico-amarelo px-8 py-4 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_4px_0_#2E1048]"
+                className="btn-ludico-amarelo px-8 py-4 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_4px_0_#4A1525]"
               >
                 <MessageCircle size={17} />
                 <span>AGENDAR NO WHATSAPP • R$ 290</span>
@@ -292,13 +292,13 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
         </section>
 
         {/* Veterinary Responsibility Disclaimer */}
-        <section className="bg-[#FFF9E6] border-2 border-[#2E1048] rounded-2xl p-5 mb-12 text-left flex items-start gap-3.5 shadow-[0_3px_0_#2E1048]">
-          <ShieldAlert size={22} className="text-[#A338B9] shrink-0 mt-0.5" />
-          <div className="text-xs text-[#2E1048] font-medium leading-relaxed space-y-1">
-            <p className="font-bold uppercase tracking-wider text-[#2E1048]">
+        <section className="bg-[#FFF9E6] border-2 border-[#4A1525] rounded-2xl p-5 mb-12 text-left flex items-start gap-3.5 shadow-[0_3px_0_#4A1525]">
+          <ShieldAlert size={22} className="text-[#8A2E45] shrink-0 mt-0.5" />
+          <div className="text-xs text-[#4A1525] font-medium leading-relaxed space-y-1">
+            <p className="font-bold uppercase tracking-wider text-[#4A1525]">
               Aviso de Responsabilidade Veterinária:
             </p>
-            <p className="text-[#2E1048]/85">
+            <p className="text-[#4A1525]/85">
               Este conteúdo tem finalidade estritamente informativa e educativa sobre manejo alimentar de cães e gatos. As orientações não substituem o atendimento presencial de emergência em clínicas ou hospitais veterinários.
             </p>
           </div>
@@ -306,13 +306,13 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
 
         {/* Related Articles */}
         <section className="mt-16 text-left space-y-6">
-          <div className="flex items-center justify-between pb-3 border-b-2 border-[#E4CCF2]">
-            <h3 className="font-display font-bold text-xl sm:text-2xl text-[#2E1048]">
+          <div className="flex items-center justify-between pb-3 border-b-2 border-[#F6C4C8]">
+            <h3 className="font-display font-bold text-xl sm:text-2xl text-[#4A1525]">
               Outros artigos recomendados no Blog
             </h3>
             <button
               onClick={onNavigateBlog}
-              className="text-xs font-bold text-[#A338B9] hover:underline flex items-center gap-1 cursor-pointer border-none bg-transparent"
+              className="text-xs font-bold text-[#8A2E45] hover:underline flex items-center gap-1 cursor-pointer border-none bg-transparent"
             >
               <span>Ver todos</span>
               <ArrowRight size={13} />
@@ -324,21 +324,21 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
               <article
                 key={rel.id}
                 onClick={() => onSelectArticle(rel.slug)}
-                className="bg-white border-2 border-[#2E1048] rounded-3xl p-5 shadow-[0_5px_0_#2E1048] hover:shadow-[0_7px_0_#A338B9] hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between text-left group"
+                className="bg-white border-2 border-[#4A1525] rounded-3xl p-5 shadow-[0_5px_0_#4A1525] hover:shadow-[0_7px_0_#8A2E45] hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between text-left group"
               >
                 <div className="space-y-2.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#2E1048] bg-[#FFD447] border border-[#2E1048] px-2.5 py-1 rounded-full inline-block shadow-sm">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#4A1525] bg-[#EDB64F] border border-[#4A1525] px-2.5 py-1 rounded-full inline-block shadow-sm">
                     {rel.category}
                   </span>
-                  <h4 className="font-display font-bold text-sm text-[#2E1048] group-hover:text-[#A338B9] transition-colors leading-snug line-clamp-2">
+                  <h4 className="font-display font-bold text-sm text-[#4A1525] group-hover:text-[#8A2E45] transition-colors leading-snug line-clamp-2">
                     {rel.title}
                   </h4>
-                  <p className="text-xs text-[#2E1048]/75 line-clamp-3 leading-relaxed">
+                  <p className="text-xs text-[#4A1525]/75 line-clamp-3 leading-relaxed">
                     {rel.summary}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#F4EAFB] mt-4 flex items-center justify-between text-xs font-bold text-[#A338B9]">
+                <div className="pt-4 border-t border-[#FADADD] mt-4 flex items-center justify-between text-xs font-bold text-[#8A2E45]">
                   <span>Ler artigo</span>
                   <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                 </div>
