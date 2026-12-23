@@ -154,20 +154,6 @@ export const BlogIndexPage: React.FC<BlogIndexPageProps> = ({
             </span>
           </div>
 
-          <button
-            onClick={() => {
-              if (onNavigateInternalLink) {
-                onNavigateInternalLink('/escolha-de-racao');
-              } else {
-                onOpenConsulta('online');
-              }
-            }}
-            className="btn-ludico-branco text-xs font-bold py-2 px-4 rounded-full flex items-center gap-2 border-2 border-[#2E1048] shadow-[0_3px_0_#2E1048] text-[#2E1048]"
-          >
-            <Sparkles size={14} className="text-[#A338B9]" />
-            <span>Serviço: Escolha de Ração (R$ 150)</span>
-            <ArrowRight size={14} />
-          </button>
         </div>
 
         {/* Category Pills */}
@@ -380,61 +366,6 @@ export const BlogIndexPage: React.FC<BlogIndexPageProps> = ({
         )}
       </section>
 
-      {/* DogUp Playful Service Banner: Orientação de Ração */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 mb-16">
-        <div className="bg-[#FAF2FF] border-2 border-[#2E1048] rounded-[32px] p-6 sm:p-8 md:p-10 shadow-[0_8px_0_#2E1048] text-left relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
-          
-          <div className="w-full lg:w-72 h-48 lg:h-56 rounded-2xl overflow-hidden shrink-0 relative bg-white border-2 border-[#2E1048] shadow-[0_4px_0_#2E1048]">
-            <img 
-              src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=800&q=80" 
-              alt="Cachorro saudável feliz ao lado da tigela de ração equilibrada" 
-              className="w-full h-full object-cover object-center"
-            />
-            <span className="absolute bottom-3 left-3 bg-[#FFD447] text-[#2E1048] border-2 border-[#2E1048] text-[11px] font-bold px-3 py-1 rounded-full shadow-[0_2px_0_#2E1048]">
-              Online • R$ 150
-            </span>
-          </div>
-
-          <div className="space-y-4 flex-1">
-            <div className="inline-flex items-center gap-2 bg-white text-[#A338B9] border-2 border-[#2E1048] shadow-[0_2px_0_#2E1048] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-              <Sparkles size={14} />
-              <span>Orientação Nutricional Avulsa</span>
-            </div>
-
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#2E1048] leading-tight">
-              Em dúvida sobre qual ração escolher para o seu pet?
-            </h2>
-
-            <p className="text-[#2E1048]/80 text-sm sm:text-base leading-relaxed font-medium">
-              Acabou de adotar ou quer melhorar a alimentação do seu cão ou gato? Definimos a melhor marca comercial dentro do seu orçamento, calculamos a porção diária exata em gramas e os petiscos permitidos.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <button
-                onClick={() => {
-                  if (onNavigateInternalLink) {
-                    onNavigateInternalLink('/escolha-de-racao');
-                  } else {
-                    onOpenConsulta('online');
-                  }
-                }}
-                className="btn-ludico-amarelo px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-[0_4px_0_#2E1048]"
-              >
-                <span>Ver Detalhes do Serviço</span>
-                <ArrowRight size={15} />
-              </button>
-
-              <button
-                onClick={() => onOpenConsulta('online')}
-                className="btn-ludico-branco px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider border-2 border-[#2E1048] shadow-[0_4px_0_#2E1048]"
-              >
-                Agendar no WhatsApp (R$ 150)
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Signature DogUp Purple CTA Section */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
         <div className="bg-[#A338B9] text-white rounded-[32px] border-2 border-[#2E1048] shadow-[0_8px_0_#2E1048] p-8 sm:p-12 text-center md:text-left relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
@@ -467,7 +398,7 @@ export const BlogIndexPage: React.FC<BlogIndexPageProps> = ({
               className="btn-ludico-amarelo px-8 py-4 sm:py-5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-[0_6px_0_#2E1048] w-full sm:w-auto"
             >
               <MessageCircle size={18} />
-              <span>AGENDAR NO WHATSAPP • R$ 200</span>
+              <span>AGENDAR NO WHATSAPP • R$ 290</span>
             </button>
             <span className="text-[11px] text-white/80 text-center font-semibold">
               Atendimento por videochamada para todo o Brasil

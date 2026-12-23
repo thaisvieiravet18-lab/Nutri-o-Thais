@@ -107,7 +107,7 @@ export function getSeoDataForPath(pathname: string): SeoData {
   // 2.1 Escolha de Ração Landing Page
   if (cleanPath === '/escolha-de-racao') {
     const title = 'Escolha de Ração para Cães e Gatos | Dra. Thais Vieira';
-    const description = 'Escolho a ração certa para o seu pet, a quantidade por dia e os petiscos. Atendimento online, R$ 150. Para quem acabou de adotar ou é de primeira viagem.';
+    const description = 'Consulta nutricional veterinária online para cães e gatos com a Dra. Thais Vieira: escolha da ração ou da alimentação, quantidade por dia e acompanhamento pelo WhatsApp.';
     const canonicalUrl = `${DOMAIN}/escolha-de-racao`;
     const h1 = 'Escolha da ração ideal para o seu pet';
 
@@ -122,12 +122,12 @@ export function getSeoDataForPath(pathname: string): SeoData {
         {
           '@context': 'https://schema.org',
           '@type': 'Service',
-          'serviceType': 'Orientação Nutricional Avulsa',
+          'serviceType': 'Consulta Nutricional Veterinária Online',
           'name': 'Escolha da ração ideal para o seu pet',
           'description': description,
           'offers': {
             '@type': 'Offer',
-            'price': '150.00',
+            'price': '290.00',
             'priceCurrency': 'BRL',
             'availability': 'https://schema.org/InStock'
           },

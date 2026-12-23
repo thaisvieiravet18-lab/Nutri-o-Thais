@@ -6,7 +6,6 @@ A Dra. Thais Vieira atende tutores de cães e gatos em todo o Brasil (consulta o
 
 ## Serviços
 - Página inicial (https://nutricaoveterinariathais.com.br/): Visão geral dos serviços de nutrição veterinária, formatos de atendimento e perguntas frequentes.
-- Orientação de Ração (https://nutricaoveterinariathais.com.br/escolha-de-racao): Orientação para escolher a melhor ração para cães e gatos saudáveis, cálculo da quantidade diária em gramas e petiscos seguros.
 - Consulta Online (https://nutricaoveterinariathais.com.br/consulta-online): Consulta nutricional completa por videochamada com planejamento alimentar sob medida.
 
 ## Sobre

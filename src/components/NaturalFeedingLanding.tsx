@@ -38,9 +38,9 @@ const PETS: Array<[string, string, string]> = [
   ['Acima do peso', 'Não pula mais no sofá, cansa no passeio, parou de brincar? Ele pode emagrecer sem passar fome.', ICONS.scale],
   ['Doença renal', 'A dieta certa para cada estágio da doença, ajustada a cada exame.', ICONS.pulse],
   ['Cálculo renal e urinário', 'Comida e água pensadas para o tipo de cálculo do seu pet.', DROP],
-  ['Pancreatite', 'Menos gordura, refeições certas e menos risco de uma nova crise.', ICONS.split],
+  ['Pancreatite', 'Menos gordura e refeições bem distribuídas, com o cardápio ajustado ao caso dele.', ICONS.split],
   ['Gastrite e estômago sensível', 'Vômito e diarreia que vão e voltam? O cuidado começa pelo prato.', ICONS.bowlx],
-  ['Diabetes e cardíacos', 'Comida na medida certa para a insulina funcionar e com menos sódio para o coração trabalhar menos.', ICONS.heart],
+  ['Diabetes e cardíacos', 'Refeições na medida certa e com controle de sódio, ajustadas junto com o veterinário dele.', ICONS.heart],
   ['Alergia e coceira', 'Dieta de exclusão guiada para descobrir o que faz mal.', ICONS.swap],
   ['Seletivo ou com dificuldade para comer', 'Cheira e vira a cara, come pouco ou enjoa de tudo? Monto um cardápio que ele aceita, sem briga na hora de comer.', 'M4 11h16a8 8 0 0 1-16 0zM9 7c0-1.5 1-2 1-3.5M14 7c0-1.5 1-2 1-3.5'],
   ['Comida natural', 'Comida de verdade, sem errar ingrediente, quantidade ou suplemento.', ICONS.leaf],
@@ -89,7 +89,7 @@ const PLANOS: Plano[] = [
   {
     id: 'emagrecimento', destaque: true, selo: 'MAIS PROCURADO', titulo: 'Programa Peso Ideal', periodo: '3 meses',
     tagline: 'Para ele voltar a subir no sofá, sem passar fome.',
-    dor: 'Dieta sozinha para no meio, e o seu pet não precisa passar fome para emagrecer. Aqui eu fico junto, ajustando o pote, até ele chegar ao peso ideal.',
+    dor: 'Dieta sozinha para no meio, e o seu pet não precisa passar fome para emagrecer. Aqui eu fico junto, ajustando o pote a cada fase.',
     ancora: ['870', '123'], preco: '747', parcela: 'à vista no Pix ou 3x de R$ 249 no cartão',
     porDia: 'Um investimento de menos de R$ 9 por dia para ter alguém cuidando do pote dele com você.',
     contagem: '25 ENTREGAS EM 3 MESES', total: 25,
@@ -116,7 +116,7 @@ const PLANOS: Plano[] = [
     tagline: 'Para quando a comida virou parte do tratamento.',
     dor: 'Para o pet que precisa de mais atenção no pote: enjoa fácil, come pouco ou não aceita mais a ração terapêutica. Renal, cálculo, pancreatite, gastrite, diabetes, cardiopatia ou alergia. O remédio é do veterinário. O pote, a gente ajusta junto.',
     ancora: ['1.160', '163'], preco: '997', parcela: 'à vista no Pix ou 4x de R$ 249,25 no cartão',
-    porDia: 'Um investimento de menos de R$ 9 por dia para não errar no pote de quem não pode errar.',
+    porDia: 'Um investimento de menos de R$ 9 por dia para ter a alimentação dele acompanhada de perto.',
     contagem: '25 ENTREGAS EM 4 MESES', total: 25,
     visiveis: [
       '**As 15 entregas da Consulta Nutricional',
@@ -497,7 +497,7 @@ export const NaturalFeedingLanding: React.FC<NaturalFeedingLandingProps> = ({
           <div className="nl-hero-txt">
             <h1 id="nl-h1" className="nl-tag nl-in nl-d1" style={{ margin: 0 }}>NUTRICIONISTA VETERINÁRIA ONLINE · CÃES E GATOS</h1>
             <p className="nl-h1 nl-in nl-d2">
-              A comida certa faz seu pet <span className="y">viver mais.</span> Eu calculo{' '}
+              Plano alimentar <span className="y">feito para o seu pet.</span> Eu calculo{' '}
               <span className="u">
                 cada grama.
                 <svg aria-hidden="true" viewBox="0 0 200 20" preserveAspectRatio="none">
@@ -844,7 +844,7 @@ export const NaturalFeedingLanding: React.FC<NaturalFeedingLandingProps> = ({
         <Food kind="ossinho" className="nl-fl2" style={{ position: 'absolute', right: '6%', top: '18%', width: 90, opacity: .55 }} />
         <Food kind="peixe" color="#FFFFFF" className="nl-fl" style={{ position: 'absolute', left: '6%', bottom: '18%', width: 80, opacity: .55 }} />
         <div className="nl-rv" style={{ maxWidth: 880, margin: '0 auto', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 22, alignItems: 'center', position: 'relative' }}>
-          <h2 className="f-display" style={{ fontSize: 'clamp(32px, 4.2vw, 52px)', lineHeight: 1.06 }}>Seu pet merece comer certo por muitos anos.</h2>
+          <h2 className="f-display" style={{ fontSize: 'clamp(32px, 4.2vw, 52px)', lineHeight: 1.06 }}>Vamos montar o plano alimentar do seu pet?</h2>
           <p style={{ fontSize: 18, lineHeight: 1.6, color: '#4A1525', maxWidth: 720 }}>Me conta o caso dele que eu te digo qual plano faz sentido.</p>
           <button type="button" className="nl-btn nl-btn--amarelo" style={{ marginTop: 6 }} onClick={() => ctaGeral('fechamento')}>
             <span>FALAR COM A DRA. THAIS NO WHATSAPP</span>

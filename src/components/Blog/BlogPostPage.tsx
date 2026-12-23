@@ -279,15 +279,9 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
                 className="btn-ludico-amarelo px-8 py-4 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_4px_0_#2E1048]"
               >
                 <MessageCircle size={17} />
-                <span>AGENDAR NO WHATSAPP • R$ 200</span>
+                <span>AGENDAR NO WHATSAPP • R$ 290</span>
               </button>
 
-              <button
-                onClick={() => onNavigateInternalLink('/escolha-de-racao')}
-                className="btn-ludico-branco px-6 py-4 rounded-full text-xs font-bold uppercase tracking-wider border-2 border-[#2E1048] shadow-[0_4px_0_#2E1048]"
-              >
-                Orientação de Ração (R$ 150)
-              </button>
             </div>
           </div>
 

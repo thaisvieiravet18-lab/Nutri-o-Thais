@@ -23,7 +23,7 @@ async function startServer() {
 
   // 301 Redirect for legacy routes
   app.get("/consulta-primeiro-pet", (req, res) => {
-    res.redirect(301, "/escolha-de-racao");
+    res.redirect(301, "/");
   });
 
   // SEO Routes: robots.txt
@@ -39,7 +39,6 @@ async function startServer() {
     const staticUrls = [
       `${DOMAIN}/`,
       `${DOMAIN}/blog`,
-      `${DOMAIN}/escolha-de-racao`,
       `${DOMAIN}/politica-de-privacidade`,
       `${DOMAIN}/termos`
     ];

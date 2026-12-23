@@ -276,7 +276,7 @@ export function WelcomingExperienceSection({ setIsModalOpen, openConsulta }: Wel
 
                 <div className="flex items-baseline gap-2">
                   <span className="text-3xl sm:text-4xl lg:text-5xl font-black font-display text-[#1B2A6B] tracking-tight">
-                    R$ 200
+                    R$ 290
                   </span>
                   <span className="text-xs sm:text-sm text-stone-600 font-bold">
                     (valor único)

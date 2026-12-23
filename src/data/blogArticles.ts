@@ -23,7 +23,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Acompanhamento contínuo da adaptação do plano ao longo do tempo'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Cães e gatos precisando de porções diárias calculadas com precisão',
       'Pets que precisam de rotina organizada após castração ou mudança de hábitos',
@@ -48,7 +48,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       },
       {
         question: 'Qual o valor da consulta nutricional particular?',
-        answer: 'O investimento da consulta nutricional veterinária particular é de R$ 200,00, incluindo avaliação completa, elaboração do plano alimentar e suporte direto por WhatsApp.'
+        answer: 'O investimento da consulta nutricional veterinária particular é de R$ 290,00, incluindo avaliação completa, elaboração do plano alimentar e suporte direto por WhatsApp.'
       }
     ],
     relatedLinks: [
@@ -71,7 +71,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Acompanhamento do bem-estar diário do pet'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Cães e gatos com paladar exigente ou preferência por ingredientes selecionados',
       'Pets que precisam de ingredientes suaves e de alta aceitação',
@@ -81,7 +81,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Análise criteriosa de todas as proteínas e alimentos já consumidos',
       'Elaboração de planejamento com ingredientes de alta aceitação',
       'Guia prático de petiscos permitidos e seguros',
-      'Consulta particular online por R$ 200,00 com suporte via WhatsApp'
+      'Consulta particular online por R$ 290,00 com suporte via WhatsApp'
     ],
     detailedText: 'A escolha cuidadosa dos ingredientes apoia a vitalidade e a rotina do seu cão ou gato. O acompanhamento nutricional com uma médica veterinária com pós-graduação em nutrição animal permite selecionar os melhores alimentos de forma criteriosa e segura.',
     faqs: [
@@ -113,7 +113,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Ajustes graduais respeitando a rotina do animal'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Cães e gatos idosos que necessitam de acompanhamento nutricional dedicado',
       'Pets que precisam aumentar o consumo hídrico diário',
@@ -122,7 +122,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
     whatsIncluded: [
       'Avaliação minuciosa da rotina e perfil nutricional do pet',
       'Planejamento individualizado com alimentos úmidos e opções de alta digestibilidade',
-      'Consulta online em todo o Brasil por R$ 200,00 e acompanhamento por WhatsApp'
+      'Consulta online em todo o Brasil por R$ 290,00 e acompanhamento por WhatsApp'
     ],
     detailedText: 'A alimentação e a ingestão adequada de água são pilares determinantes para o conforto e a qualidade de vida do pet. Proteínas de alta digestibilidade e nutrientes balanceados proporcionam maior vitalidade diária.',
     faqs: [
@@ -154,7 +154,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Estímulo ao consumo alimentar com preparações palatáveis'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Pets que precisam de refeições leves e de alta digestibilidade',
       'Tutores buscando plano alimentar individualizado e seguro'
@@ -162,7 +162,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
     whatsIncluded: [
       'Análise da rotina alimentar e perfil do pet',
       'Plano alimentar individualizado com porções e horários fracionados',
-      'Consulta online por R$ 200,00 com acompanhamento via WhatsApp'
+      'Consulta online por R$ 290,00 com acompanhamento via WhatsApp'
     ],
     detailedText: 'Uma alimentação leve e equilibrada fornece energia e nutrientes essenciais de fácil assimilação para manter a disposição diária do animal.',
     faqs: [
@@ -190,7 +190,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Mais conforto e disposição para brincadeiras'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Cães adultos e idosos precisando manter a disposição e vitalidade',
       'Raças com rotina ativa de passeios e brincadeiras',
@@ -200,7 +200,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Análise do perfil e histórico de rotina do cão',
       'Plano alimentar individualizado focado em porções adequadas e nutrição de qualidade',
       'Orientações sobre manejo nutricional e escolhas alimentares seguras',
-      'Consulta online para todo o Brasil por R$ 200,00 com suporte no WhatsApp'
+      'Consulta online para todo o Brasil por R$ 290,00 com suporte no WhatsApp'
     ],
     detailedText: 'Uma rotina nutricional bem planejada aliada a alimentos de qualidade promove energia e disposição para caminhadas confortáveis em todas as fases da vida canina.',
     faqs: [
@@ -228,7 +228,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Atendimento online no conforto da sua casa sem estressar o cão'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Tutores de cães filhotes, adultos ou idosos buscando plano nutricional adequado',
       'Cães com paladar exigente ou enjoados de ração seca',
@@ -239,7 +239,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Consulta individualizada com médica veterinária com pós-graduação em nutrição animal',
       'Plano alimentar completo enviado com instruções claras e detalhadas',
       'Análise da rotina, exames clínicos e preferências do cão',
-      'Atendimento por R$ 200,00 com suporte direto por WhatsApp'
+      'Atendimento por R$ 290,00 com suporte direto por WhatsApp'
     ],
     detailedText: 'Oferecer a nutrição adequada ao seu cão apoia a disposição, pelagem e digestão em todas as fases da vida. Na consulta online com a Dra. Thais Vieira, você recebe uma orientação clara, humana e técnica, ajustada às suas possibilidades e à rotina da sua família.',
     faqs: [
@@ -267,7 +267,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Atendimento sem estresse de transporte ou caixa de transporte'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Tutores de gatos que consomem pouca água na rotina diária',
       'Gatos castrados com tendência ao ganho de peso',
@@ -278,7 +278,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Análise completa da ingestão hídrica e comportamento do felino',
       'Plano de alimentação úmida, seca de alta qualidade ou Alimentação Natural',
       'Balanceamento nutricional completo respeitando a fisiologia felina',
-      'Consulta online por R$ 200,00 com suporte pós-atendimento no WhatsApp'
+      'Consulta online por R$ 290,00 com suporte pós-atendimento no WhatsApp'
     ],
     detailedText: 'Os gatos possuem particularidades metabólicas únicas e necessitam de alta ingestão hídrica para manter a hidratação e o bem-estar. A consulta nutricional felina orienta estratégias para aumentar o consumo de água e manter seu felino saudável e nutrido.',
     faqs: [
@@ -306,7 +306,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Avaliação completa do perfil do cão ou gato'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Tutores de cães e gatos em qualquer cidade do Brasil',
       'Pets que precisam de orientação nutricional detalhada na alimentação',
@@ -315,13 +315,13 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
     whatsIncluded: [
       'Análise de exames, histórico e hábitos do pet',
       'Cálculo e envio de plano alimentar completo',
-      'Atendimento particular por R$ 200,00 e suporte direto no WhatsApp'
+      'Atendimento particular por R$ 290,00 e suporte direto no WhatsApp'
     ],
     detailedText: 'A consulta nutricional pet online aproxima a orientação veterinária qualificada e o atendimento individualizado da sua casa. Com análise de rotina e acompanhamento atencioso, oferecemos um plano alimentar sob medida para o seu companheiro.',
     faqs: [
       {
         question: 'Qual o valor da consulta online?',
-        answer: 'O valor da consulta nutricional veterinária online é de R$ 200,00.'
+        answer: 'O valor da consulta nutricional veterinária online é de R$ 290,00.'
       }
     ],
     relatedLinks: [
@@ -343,7 +343,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Acompanhamento veterinário com exames periódicos de controle'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Cães seletivos que rejeitam ração seca',
       'Cães com paladar exigente ou digestão sensível',
@@ -352,7 +352,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
     whatsIncluded: [
       'Elaboração de cardápio cozido balanceado',
       'Cálculo e planejamento completo das necessidades diárias',
-      'Consulta online por R$ 200,00 e acompanhamento por WhatsApp'
+      'Consulta online por R$ 290,00 e acompanhamento por WhatsApp'
     ],
     detailedText: 'A Alimentação Natural para cães traz vitalidade e saúde quando calculada corretamente por médica veterinária. Evite utilizar orientações genéricas da internet; procure um plano alimentar individualizado para o seu cão.',
     faqs: [
@@ -380,7 +380,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Opções de dietas úmidas preparadas em casa ou rações úmidas selecionadas'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Gatos que bebem pouca água ou necessitam de maior hidratação diária',
       'Tutores interessados em dieta úmida/natural carnívora',
@@ -389,7 +389,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
     whatsIncluded: [
       'Cardápios felinos calculados de acordo com a espécie',
       'Orientações para transição sem estresse',
-      'Consulta online por R$ 200,00 com suporte pós-atendimento'
+      'Consulta online por R$ 290,00 com suporte pós-atendimento'
     ],
     detailedText: 'Os gatos necessitam de proteína animal de alto valor biológico e hidratação adequada. A Alimentação Natural felina é planejada respeitando suas necessidades fisiológicas únicas.',
     faqs: [
@@ -417,7 +417,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Monitoramento de peso e condição corporal'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Pets que necessitam de opções de nutrição de alta densidade',
       'Tutores em dúvida sobre qual marca ou linha escolher',
@@ -426,7 +426,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
     whatsIncluded: [
       'Indicação da marca e porção diária ideal em gramas',
       'Técnicas para melhorar a aceitação da nova ração',
-      'Consulta online por R$ 200,00 e acompanhamento WhatsApp'
+      'Consulta online por R$ 290,00 e acompanhamento WhatsApp'
     ],
     detailedText: 'Rações especiais e Super Premium contêm alta densidade nutricional e ingredientes selecionados. A orientação profissional individualizada proporciona que seu pet receba a quantidade diária correta.',
     faqs: [
@@ -436,7 +436,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       }
     ],
     relatedLinks: [
-      { url: '/escolha-de-racao', text: 'Escolha de Ração' },
+      { url: '/consulta-online', text: 'Consulta Nutricional Online' },
       { url: '/como-escolher-a-melhor-racao', text: 'Como escolher a melhor ração' }
     ],
     emergencyDisclaimer: 'Aviso: Não substitui atendimento emergencial presencial.'
@@ -454,7 +454,7 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
       'Acompanhamento contínuo por WhatsApp com a Dra. Thais Vieira'
     ],
     formatKey: 'online',
-    price: 'R$ 200,00',
+    price: 'R$ 290,00',
     whoIsItFor: [
       'Pets com necessidades nutricionais específicas (fase de vida, porte ou sensibilidade digestiva)',
       'Cães e gatos precisando de porções calculadas e peso ideal',
@@ -470,12 +470,11 @@ export const SERVICE_LANDINGS: Record<string, ServiceLandingInfo> = {
     detailedText: 'A consulta nutricional veterinária completa é o formato indicado para pets com necessidades nutricionais individualizadas ou para quem busca dietas personalizadas e balanceadas sob medida.',
     faqs: [
       {
-        question: 'Qual a diferença entre a consulta online e a escolha de ração?',
-        answer: 'A escolha de ração é uma orientação nutricional avulsa (R$ 150) para selecionar a ração mais adequada, calcular porções e planejar a transição. Já a consulta nutricional completa (R$ 200) abrange plano alimentar individualizado (Alimentação Natural, mista ou ração selecionada), avaliação de rotina e 30 dias de acompanhamento por WhatsApp.'
+        question: 'A consulta online também ajuda a escolher a ração?',
+        answer: 'A consulta nutricional online abrange a escolha da ração ou da alimentação mais adequada, o cálculo das porções e a transição, e inclui plano alimentar individualizado (Alimentação Natural, mista ou ração selecionada), avaliação de rotina e 30 dias de acompanhamento por WhatsApp.'
       }
     ],
     relatedLinks: [
-      { url: '/escolha-de-racao', text: 'Escolha de Ração' },
       { url: '/nutricao-pet-online', text: 'Nutrição Pet Online' }
     ],
     emergencyDisclaimer: 'Aviso: Esta consulta não substitui atendimento médico emergencial presencial.'
@@ -505,11 +504,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     image: 'https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&w=1200&h=675&q=80',
     imageAlt: 'Filhote fofo de cachorro olhando atento e saudável',
     internalLinks: [
-      { url: '/escolha-de-racao', text: 'escolha da melhor ração' },
+      { url: '/consulta-online', text: 'consulta nutricional online' },
       { url: '/consulta-online', text: 'consulta nutricional online' },
       { url: '/nutricao-pet-online/', text: 'consulta nutricional pet online' },
     ],
-    ctaText: 'Se você tem um filhote e quer escolher a alimentação com segurança, agende uma orientação para escolha de ração com a Dra. Thais Vieira.',
+    ctaText: 'Se você tem um filhote e quer escolher a alimentação com segurança, agende uma consulta nutricional online com a Dra. Thais Vieira.',
     contentMarkdown: `
 A chegada do seu **primeiro pet** em casa é um momento mágico e cheio de alegria, mas também traz muitas dúvidas urgentes: *Qual ração dar para filhote? Quantas vezes ao dia ele precisa comer? Posso dar petiscos ou frutas logo nas primeiras semanas?*
 
@@ -593,7 +592,7 @@ Caso queira trocar de marca, faça a **transição gradual ao longo de 7 dias**:
 
 Cada filhote é único em sua velocidade de crescimento, nível de atividade física e sensibilidade digestiva. 
 
-Se você acabou de adotar ou comprar seu pet e quer uma orientação prática e acessível para definir a ração exata e a quantidade diária em gramas, conheça o nosso atendimento de [escolha de ração](/escolha-de-racao).
+Se você acabou de adotar ou comprar seu pet e quer uma orientação prática e acessível para definir a ração exata e a quantidade diária em gramas, conheça a [consulta nutricional online](/consulta-online).
 
 Caso queira um acompanhamento contínuo e mais amplo sobre todas as fases de crescimento, conheça também a [consulta nutricional pet online](/consulta-online)!
 
@@ -761,13 +760,13 @@ Por esse motivo, toda mudança de dieta felina deve ser orientada com técnicas 
       { url: '/como-escolher-a-melhor-racao', text: 'como escolher a melhor ração' },
       { url: '/nutricao-pet-online/', text: 'consulta nutricional pet online' },
     ],
-    ctaText: 'Dúvidas sobre qual ração escolher? Agende uma orientação de ração com a Dra. Thais Vieira.',
+    ctaText: 'Dúvidas sobre qual ração escolher? Agende uma consulta nutricional online com a Dra. Thais Vieira.',
     contentMarkdown: `
 As **rações especiais** (incluindo as linhas Super Premium e fórmulas adaptadas) são opções nutricionais de alta performance desenvolvidas especificamente para atender às exigências de porte, idade e estilo de vida de cães e gatos.
 
 Diferente de alimentos convencionais, as rações especiais possuem fontes nobres de proteínas, fibras selecionadas e densidade calórica calculada para o aproveitamento máximo.
 
-Por isso, obter uma [orientação para escolha de ração](/escolha-de-racao) com uma médica veterinária é um passo indispensável para favorecer a nutrição ideal sem desperdício de dinheiro.
+Por isso, contar com uma [consulta nutricional online](/consulta-online) com uma médica veterinária é um passo indispensável para favorecer a nutrição ideal sem desperdício de dinheiro.
 
 ---
 
@@ -784,7 +783,7 @@ Por isso, obter uma [orientação para escolha de ração](/escolha-de-racao) co
 
 Cada pet possui necessidades calóricas únicas de acordo com a idade, castração e gasto energético diário. Oferecer quantidades erradas pode levar ao ganho excessivo de peso ou à falta de nutrientes.
 
-Através de uma [consulta nutricional pet online](/nutricao-pet-online/) ou orientação de ração, avaliamos o perfil do seu pet, indicamos a marca ideal e calculamos a porção diária exata em gramas.
+Através de uma [consulta nutricional pet online](/nutricao-pet-online/), avaliamos o perfil do seu pet, indicamos a marca ideal e calculamos a porção diária exata em gramas.
 
 ---
 
@@ -812,11 +811,11 @@ Através de uma [consulta nutricional pet online](/nutricao-pet-online/) ou orie
     image: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=1200&q=80',
     imageAlt: 'Embalagem e tigela de ração selecionada',
     internalLinks: [
-      { url: '/escolha-de-racao', text: 'serviço de escolha de ração' },
+      { url: '/consulta-online', text: 'consulta nutricional online' },
       { url: '/consulta-online', text: 'consulta online completa' },
       { url: '/nutricao-pet-online/', text: 'consulta nutricional pet online' },
     ],
-    ctaText: 'Dúvidas entre qual marca comprar? Agende o serviço de escolha de ração ou uma avaliação com a Dra. Thais Vieira.',
+    ctaText: 'Dúvidas entre qual marca comprar? Agende uma consulta nutricional online com a Dra. Thais Vieira.',
     contentMarkdown: `
 Diante de tantas marcas e opções na prateleira do pet shop, é comum o tutor ficar perdido ao tentar descobrir **como escolher a melhor ração**.
 
@@ -844,7 +843,7 @@ No Brasil, os ingredientes devem ser descritos em **ordem decrescente de quantid
 
 Em vez de arriscar comprar pacotes caros que o pet pode rejeitar ou que causem desconforto gástrico, você pode contar com uma médica veterinária com pós-graduação em nutrição animal para indicar a ração ideal, calcular a porção diária exata em gramas e listar os petiscos seguros para o seu pet.
 
-Conheça o nosso serviço exclusivo de [escolha de ração](/escolha-de-racao) para cães e gatos saudáveis! Se o seu pet tiver rotina ou necessidades nutricionais específicas, conheça também a [consulta nutricional pet online](/nutricao-pet-online/).
+Para escolher a ração certa e calcular a porção do seu pet, conheça a [consulta nutricional pet online](/nutricao-pet-online/).
 
 ---
 
@@ -874,7 +873,7 @@ Conheça o nosso serviço exclusivo de [escolha de ração](/escolha-de-racao) p
     internalLinks: [
       { url: '/nutricao-pet-online/', text: 'consulta nutricional pet online' },
       { url: '/consulta-online', text: 'consulta online completa' },
-      { url: '/escolha-de-racao', text: 'orientação de ração' }
+      { url: '/consulta-online', text: 'consulta nutricional online' }
     ],
     ctaText: 'Quer um plano nutricional exclusivo para seu cão ou gato? Agende agora sua consulta nutricional pet online.',
     contentMarkdown: `
@@ -920,11 +919,11 @@ Agende agora mesmo sua [consulta nutricional pet online](/nutricao-pet-online/)!
     image: 'https://images.pexels.com/photos/16620556/pexels-photo-16620556.jpeg?auto=compress&cs=tinysrgb&w=1600',
     imageAlt: 'Cachorro preto resgatado com peitoral passeando feliz ao ar livre',
     internalLinks: [
-      { url: '/escolha-de-racao', text: 'escolha de ração para cães e gatos' },
+      { url: '/consulta-online', text: 'consulta nutricional online' },
       { url: '/consulta-online', text: 'consulta nutricional online' },
       { url: '/nutricao-pet-online', text: 'nutrição pet online' },
     ],
-    ctaText: 'Acabou de adotar e quer acertar na ração e na porção? Conheça o serviço de escolha de ração da Dra. Thais Vieira.',
+    ctaText: 'Acabou de adotar e quer acertar na ração e na porção? Agende uma consulta nutricional online com a Dra. Thais Vieira.',
     contentMarkdown: `
 Adotar um cão ou gato é um ato de amor transformador. No entanto, os primeiros dias costumam vir acompanhados de muitas dúvidas: **o que dar para pet adotado comer?**, qual ração comprar e como evitar problemas digestivos causados pela mudança brusca de rotina?
 
@@ -961,7 +960,7 @@ A quantidade diária em gramas deve ser calculada de acordo com o peso corporal 
 
 Você não precisa gastar fortunas em rações importadas para dar uma vida saudável ao seu pet resgatado. O essencial é encontrar uma ração com boa digestibilidade, proteínas de qualidade e que caiba confortavelmente no seu orçamento mensal.
 
-Para não perder tempo com tentativa e erro nem desperdiçar pacotes de ração, você pode contar com o serviço de [escolha de ração para cães e gatos](/escolha-de-racao) da Dra. Thais Vieira. 
+Para não perder tempo com tentativa e erro nem desperdiçar pacotes de ração, você pode contar com a [consulta nutricional online](/consulta-online) da Dra. Thais Vieira. 
 
 Neste atendimento avulso e direto:
 1. Definimos a ração ideal para o perfil do seu pet adotado;

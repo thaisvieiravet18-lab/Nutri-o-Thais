@@ -48,7 +48,7 @@ export const CommercialLandingPage: React.FC<CommercialLandingPageProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [landing, slugKey]);
 
-  const priceVal = landing.price || 'R$ 200,00';
+  const priceVal = landing.price || 'R$ 290,00';
   const disclaimer = landing.emergencyDisclaimer || 'Aviso: Esta consulta nutricional veterinária é destinada ao acompanhamento nutricional de rotina e suporte alimentar. Não substitui atendimento médico veterinário emergencial presencial.';
 
   return (

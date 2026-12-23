@@ -45,7 +45,6 @@ import { NaturalFeedingLanding } from './components/NaturalFeedingLanding';
 import { BlogIndexPage } from './components/Blog/BlogIndexPage';
 import { BlogPostPage } from './components/Blog/BlogPostPage';
 import { CommercialLandingPage } from './components/Blog/CommercialLandingPage';
-import { EscolhaDeRacaoPage } from './components/EscolhaDeRacaoPage';
 import { SERVICE_LANDINGS } from './data/blogArticles';
 
 // Generated customized images for the four core section cards
@@ -298,7 +297,8 @@ export default function App({ initialPath }: AppProps = {}) {
     activeView = 'blog_post';
     activeSlug = normalizedPath.replace('/blog/', '');
   } else if (normalizedPath === '/escolha-de-racao') {
-    activeView = 'escolha_de_racao';
+    activeView = 'home';
+    if (typeof window !== 'undefined') window.history.replaceState(null, '', '/');
   } else if (isLegacyPresencialPath) {
     activeView = 'legacy_presencial';
   } else if (normalizedPath && SERVICE_LANDINGS[normalizedPath.replace('/', '')]) {
@@ -490,12 +490,6 @@ export default function App({ initialPath }: AppProps = {}) {
                 </button>
                 <div className="flex gap-2 pt-1">
                   <button 
-                    onClick={() => { navigateTo('/escolha-de-racao'); setIsMobileMenuOpen(false); }}
-                    className="flex-1 py-2 text-center text-xs font-bold text-[#4A1525] bg-white rounded-xl border border-[#F6C4C8]"
-                  >
-                    Orientação de Ração
-                  </button>
-                  <button 
                     onClick={() => { navigateTo('/blog'); setIsMobileMenuOpen(false); }}
                     className="flex-1 py-2 text-center text-xs font-bold text-[#4A1525] bg-white rounded-xl border border-[#F6C4C8]"
                   >
@@ -532,14 +526,6 @@ export default function App({ initialPath }: AppProps = {}) {
           slugKey={activeCommercialKey}
           onNavigateBlog={() => navigateTo('/blog')}
           onOpenConsulta={openConsulta}
-        />
-      )}
-
-      {activeView === 'escolha_de_racao' && (
-        <EscolhaDeRacaoPage
-          onOpenConsulta={() => openConsulta('racao')}
-          onNavigateHome={() => navigateTo('/')}
-          onNavigate={(url) => navigateTo(url)}
         />
       )}
 
@@ -629,11 +615,6 @@ export default function App({ initialPath }: AppProps = {}) {
             <div className="md:col-span-3 space-y-4">
               <h4 className="text-[10px] font-bold tracking-widest uppercase text-[#111827]">Atendimento</h4>
               <ul className="space-y-2.5 font-medium text-stone-600">
-                <li>
-                  <button onClick={() => navigateTo('/escolha-de-racao')} className="hover:text-[#4A1525] text-left cursor-pointer border-none bg-transparent p-0 font-medium text-xs">
-                    Orientação de Ração
-                  </button>
-                </li>
                 <li>
                   <button onClick={() => openConsulta('online')} className="hover:text-[#4A1525] text-left cursor-pointer border-none bg-transparent p-0 font-medium text-xs">
                     Consulta de Nutrição Veterinária Online
