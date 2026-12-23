@@ -4,7 +4,6 @@ import { Food, Plate, Wave, LineIcon, ICONS } from './LandingArt';
 
 import marmitasPetImg from '../assets/images/foto_marmitinhas.webp';
 import fotoNaturalCaseiraImg from '../assets/images/foto_natural_caseira.webp';
-import dietaMistaImg from '../assets/images/dieta_mista_1782078374551.jpg';
 import simTigelaImg from '../assets/images/simulador_tigela_natural.webp';
 import simRacaoImg from '../assets/images/simulador_racao.webp';
 import fotoThaisImg from '../assets/images/foto_thais_remy.webp';
@@ -12,7 +11,6 @@ import fotoHeroImg from '../assets/images/foto_thais_hero.webp';
 import fotoConsultaImg from '../assets/images/foto_consulta_online.webp';
 import fotoEmagrecimentoImg from '../assets/images/foto_plano_emagrecimento.webp';
 import fotoClinicoImg from '../assets/images/foto_plano_clinico.webp';
-import fotoPratoImg from '../assets/images/foto_prato_montado.webp';
 import fotoCaoImg from '../assets/images/foto_cao_comendo.webp';
 import fotoGatoImg from '../assets/images/foto_gato_comendo.webp';
 
@@ -152,8 +150,6 @@ const FOTOS = [
   { src: fotoNaturalCaseiraImg, alt: 'Porções de comida natural feita em casa, separadas em saquinhos para cada refeição', cap: 'Alimentação natural feita em casa', rot: '2deg' },
   { src: fotoCaoImg, alt: 'Cachorro preto e branco comendo no comedouro', cap: 'Cão comendo', rot: '-3deg' },
   { src: fotoGatoImg, alt: 'Gato branco comendo no comedouro', cap: 'Gato comendo', rot: '2deg' },
-  { src: fotoPratoImg, alt: 'Comedouro com comida natural: purê de legumes e carne desfiada', cap: 'Prato montado', rot: '-1deg' },
-  { src: dietaMistaImg, alt: 'Ração e comida natural na mesma tigela', cap: 'Alimentação mista', rot: '3deg' },
   { src: marmitasPetImg, alt: 'Marmitinhas de comida natural porcionadas e guardadas no congelador', cap: 'Marmitas prontas', rot: '-2deg' }
 ];
 
@@ -198,7 +194,7 @@ const LOCAL_CSS = `
 .nl-plan.dest { box-shadow: 0 12px 0 -2px #F6C4C8; outline: 4px solid #F6C4C8; outline-offset: -1px; }
 .nl-plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; line-height: 1.45; color: #4A1525; }
 .nl-fotos-row { display: flex; gap: 18px; justify-content: center; padding: 8px 4px 18px; }
-.nl-fotos-row .nl-pola { width: 172px; flex: none; }
+.nl-fotos-row .nl-pola { width: 190px; flex: none; }
 @media (min-width: 1024px) {
   .nl-pets { grid-template-columns: repeat(5, 1fr); }
 }
