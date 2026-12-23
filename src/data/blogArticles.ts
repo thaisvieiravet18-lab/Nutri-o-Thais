@@ -540,7 +540,7 @@ Ao caminhar pelo corredor de pet shop ou pesquisar na internet pela **melhor ra�
 2. **Premium / Premium Especial:** Boa relação custo-benefício, com ingredientes selecionados e boa aceitação.
 3. **Standard ou Econômicas:** Geralmente possuem menor digestibilidade e requerem porções maiores para atingir o requerimento nutricional.
 
-> **Dica da Dra. Thais:** A escolha da marca deve respeitar a espécie (filhote de cão ou gato), o porte esperado na vida adulta (porte pequeno, médio, grande ou gigante) e a tolerância individual do filhote. Para acertar de primeira sem desperdiçar dinheiro, conheça o serviço dedicado de [escolha de ração](/escolha-de-racao).
+> **Dica da Dra. Thais:** A escolha da marca deve respeitar a espécie (filhote de cão ou gato), o porte esperado na vida adulta (porte pequeno, médio, grande ou gigante) e a tolerância individual do filhote. Para acertar de primeira sem desperdiçar dinheiro, conheça a [consulta nutricional online](/consulta-online).
 
 ---
 
